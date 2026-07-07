@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caja - SmartFran Cloud POS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0d0030;
+      --navy2: #160048;
+      --acc: #6c4ff0;
+      --acc-s: rgba(108, 79, 240, .1);
+      --g50: #f6f6fa;
+      --g100: #eeeef5;
+      --g200: #d8d8e5;
+      --g300: #babacf;
+      --g400: #8888a8;
+      --g600: #505068;
+      --g800: #18182c;
+      --green: #0f9e6e;
+      --green2: #0b7a54;
+      --green-s: rgba(15, 158, 110, .1);
+      --red: #d94040;
+      --red-s: rgba(217, 64, 64, .1);
+      --amber: #b87010;
+      --amber-s: rgba(184, 112, 16, .1);
+      --blue: #2563eb;
+      --blue-s: rgba(37, 99, 235, .1);
+      --r: 6px;
+      --rl: 10px;
+      --rxl: 14px;
+      --sh: 0 1px 4px rgba(0, 0, 0, .08);
+      --sh-lg: 0 8px 32px rgba(0, 0, 0, .12);
+      --ff: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--ff);
+      font-size: 15px;
+      color: var(--g800);
+      background: var(--g50);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #topbar {
+      height: 52px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo b {
+      font-size: 16px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: -.4px;
+    }
+
+    .logo b span {
+      color: #a78bfa;
+    }
+
+    .logo small {
+      font-size: 9px;
+      color: rgba(255, 255, 255, .3);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .tbc {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .4);
+      line-height: 1.5;
+    }
+
+    .tbc b {
+      color: rgba(255, 255, 255, .78);
+      font-size: 12px;
+      display: block;
+    }
+
+    #tb-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tb-user {
+      text-align: right;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .45);
+      line-height: 1.5;
+    }
+
+    .tb-user b {
+      color: rgba(255, 255, 255, .82);
+      font-size: 12px;
+      display: block;
+    }
+
+    .av {
+      width: 28px;
+      height: 28px;
+      background: var(--acc);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    #shell {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    #sidebar {
+      width: 210px;
+      background: var(--navy2);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sb-section {
+      padding: 14px 12px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255, 255, 255, .3);
+    }
+
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, .5);
+      cursor: pointer;
+      border-radius: var(--r);
+      margin: 2px 6px;
+      transition: all .12s;
+    }
+
+    .sb-item:hover {
+      background: rgba(255, 255, 255, .07);
+      color: rgba(255, 255, 255, .85);
+    }
+
+    .sb-item.act {
+      background: rgba(108, 79, 240, .25);
+      color: #c4b5fd;
+    }
+
+    .sb-item .ic {
+      font-size: 15px;
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sb-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, .07);
+      margin: 6px 12px;
+    }
+
+    #pages {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .caja-container {
+      display: flex;
+      flex-direction: column;
+      height: calc(100% - 30px);
+      background: #fff;
+      border-radius: var(--rxl);
+      box-shadow: var(--sh-lg);
+      margin: 15px;
+      overflow: hidden;
+    }
+    
+    .caja-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--g200);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    
+    .caja-content {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      min-height: 0;
+    }
+    
+    .caja-left {
+      flex: 1.3;
+      padding: 20px;
+      overflow-y: auto;
+      border-right: 1px solid var(--g200);
+      background: var(--g50);
+    }
+    
+    .caja-right {
+      flex: 0.8;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: #fff;
+    }
+    
+    .table-card {
+      background: #fff;
+      border: 1.5px solid var(--g200);
+      border-radius: var(--rl);
+      box-shadow: var(--sh);
+      overflow: hidden;
+    }
+    
+    .caja-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    
+    .caja-table th {
+      background: var(--g50);
+      padding: 12px 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--g600);
+      border-bottom: 1.5px solid var(--g200);
+      letter-spacing: .05em;
+    }
+    
+    .caja-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--g100);
+      font-size: 13px;
+      color: var(--g800);
+      vertical-align: middle;
+    }
+    
+    .caja-table tr:hover td {
+      background: var(--g50);
+    }
+    
+    .caja-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    /* Tabs style */
+    .tabs-hdr {
+      display: flex;
+      border-bottom: 2px solid var(--g100);
+      margin-bottom: 24px;
+      gap: 20px;
+    }
+    
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--g400);
+      cursor: pointer;
+      position: relative;
+      outline: none;
+      transition: all 0.2s;
+    }
+    
+    .tab-btn:hover {
+      color: var(--g800);
+    }
+    
+    .tab-btn.active {
+      color: var(--acc);
+    }
+    
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--acc);
+    }
+    
+    /* Form elements */
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--g600);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--g200);
+      border-radius: var(--r);
+      font-size: 13.5px;
+      outline: none;
+      font-family: var(--ff);
+      transition: border-color 0.15s;
+      background: #fff;
+    }
+    
+    .text-input:focus {
+      border-color: var(--acc);
+    }
+    
+    .monto-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    
+    .monto-prefix {
+      position: absolute;
+      left: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--g400);
+    }
+    
+    .monto-input {
+      width: 100%;
+      padding: 12px 14px 12px 30px;
+      border: 1.5px solid var(--g200);
+      border-radius: var(--r);
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+      font-family: var(--ff);
+      transition: border-color 0.15s;
+    }
+    
+    .monto-input:focus {
+      border-color: var(--acc);
+    }
+    
+    .btn-guardar {
+      background: var(--acc);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: var(--r);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 6px rgba(108, 79, 240, 0.2);
+      transition: all 0.2s;
+      outline: none;
+    }
+    
+    .btn-guardar:hover {
+      background: #5b3fe0;
+      transform: translateY(-1px);
+    }
+    
+    /* Transaction Row Icons */
+    .icon-up {
+      width: 22px;
+      height: 22px;
+      background: var(--green-s);
+      color: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    
+    .icon-down {
+      width: 22px;
+      height: 22px;
+      background: var(--red-s);
+      color: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    
+    .icon-open {
+      width: 22px;
+      height: 22px;
+      background: var(--amber-s);
+      color: var(--amber);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    
+    /* Cierre styles */
+    .cierre-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .cierre-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      color: var(--g600);
+    }
+    
+    .cierre-row.total {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--g800);
+    }
+    
+    .cierre-divider {
+      height: 1px;
+      background: var(--g200);
+      margin: 4px 0;
+    }
+    
+    .btn-cerrar-turno {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: var(--r);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      box-shadow: 0 4px 6px rgba(13, 0, 48, 0.15);
+      transition: all 0.2s;
+    }
+    
+    .btn-cerrar-turno:hover {
+      background: var(--navy2);
+      transform: translateY(-1px);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: var(--r);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--sh-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all .24s cubic-bezier(.08, .82, .17, 1);
+      z-index: 2000;
+    }
+
+    #toast.on {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #toast.err {
+      background: var(--red);
+    }
+    
+    /* Overlay and Modal */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(13, 0, 48, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+    }
+    
+    .overlay.on {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .modal {
+      background: #fff;
+      border-radius: var(--rl);
+      overflow: hidden;
+      box-shadow: var(--sh-lg);
+      transform: translateY(20px);
+      transition: transform .2s cubic-bezier(.08, .82, .17, 1);
+    }
+    
+    .overlay.on .modal {
+      transform: translateY(0);
+    }
+    
+    .mhdr {
+      background: var(--g50);
+      padding: 16px 20px;
+      border-bottom: 1.5px solid var(--g200);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .mhdr h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      flex: 1;
+    }
+    
+    .mhdr-x {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--g400);
+      font-size: 18px;
+      padding: 4px;
+      border-radius: var(--r);
+    }
+
+    .mbody {
+      padding: 24px;
+    }
+    
+    .mfoot {
+      padding: 16px 20px;
+      background: var(--g50);
+      border-top: 1px solid var(--g200);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    
+    .btn {
+      padding: 10px 18px;
+      border-radius: var(--r);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: all 0.15s;
+    }
+    
+    .btn-sec {
+      background: var(--g200);
+      color: var(--g600);
+    }
+    
+    .btn-sec:hover {
+      background: var(--g300);
+    }
+    
+    .btn-pri {
+      background: var(--acc);
+      color: #fff;
+    }
+    
+    .btn-pri:hover {
+      background: #5b3fe0;
+    }
+
+    /* Client suggestion list */
+    .sug-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--g100);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s;
+      text-align: left;
+    }
+    
+    .sug-item:hover {
+      background: var(--g50);
+    }
+    
+    .sug-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Registrar Cobro slider styles */
+    .fld {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+    
+    .fld-wrap {
+      position: relative;
+      border: 1.5px solid var(--g200);
+      border-radius: var(--r);
+      padding: 6px 12px;
+      background: #fff;
+    }
+    
+    .fld-wrap label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--g400);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    
+    .fld-wrap input, .fld-wrap select {
+      width: 100%;
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: var(--ff);
+      color: var(--g800);
+      padding: 2px 0;
+    }
+    
+    .pay-row {
+      border: 1px solid var(--g200);
+      border-radius: var(--r);
+      padding: 12px;
+      background: var(--g50);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ai {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--acc-s);
+      border-left: 4px solid var(--acc);
+      padding: 12px;
+      border-radius: var(--r);
+      font-size: 12px;
+      color: var(--g600);
+      line-height: 1.5;
+      text-align: left;
+    }
+    
+    .fst {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--g600);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .ai svg {
+      width: 16px;
+      height: 16px;
+      color: var(--acc);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Banknote Counter popup styles */
+    .billete-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--g100);
+      padding-bottom: 8px;
+    }
+    .billete-lbl {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--g800);
+      width: 70px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="topbar">
+    <div class="logo"><b>smart<span>fran</span> cloud</b><small>pos mayorista</small></div>
+    <div class="tbc" style="margin-left:10px"><b>SMARTCLOUD_TIENDA_TEST</b>Tienda</div>
+    <div class="tbc"><b>POS2_MAYOR</b>POS</div>
+    <div class="tbc"><b>TUR 0012</b>Turno</div>
+    <div id="tb-right">
+      <div class="tb-user"><b>Martín García</b>Colaborador</div>
+      <div class="av">MG</div>
+    </div>
+  </div>
+  <div id="shell">
+    <div id="sidebar">
+      <div class="sb-section">Ventas</div>
+      <div class="sb-item" onclick="window.location.href='MonitorMayoristaV2Cloud.html'"><span class="ic">📋</span>Panel de pedidos</div>
+      <div class="sb-item" onclick="window.location.href='PanelVentaMayoristaV2.html'"><span class="ic">🛒</span>Venta Mayorista</div>
+      <div class="sb-item" onclick="window.location.href='HojaRuta.html'"><span class="ic">🚚</span>Hoja de ruta</div>
+      <div class="sb-item" onclick="window.location.href='PanelCobranzas.html'"><span class="ic">💵</span>Panel de cobranzas</div>
+      <div class="sb-item act" onclick="window.location.href='VentasPOS.html'"><span class="ic">📊</span>Caja</div>
+      <div class="sb-divider"></div>
+      <div class="sb-section">Caja</div>
+      <div class="sb-item" onclick="toast('Cierre de turno')"><span class="ic">🔒</span>Cerrar turno</div>
+    </div>
+    <div id="pages">
+      
+      <div class="caja-container">
+        <div class="caja-header">
+          <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Caja</h2>
+              <div style="font-size: 12.5px; color: var(--g600);">Turno TUR 0012 iniciado por Martín García el 29/06/2026 08:30:00 -03:00</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <button class="btn btn-sec" style="padding: 6px 12px; font-size: 11.5px; font-weight: 700; height: auto;" onclick="resetCaja()">🔄 Reiniciar Caja</button>
+              <button class="mhdr-x" onclick="window.location.href='MonitorMayoristaV2Cloud.html'">✕</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="caja-content">
+          <!-- LEFT: Transactions Table -->
+          <div class="caja-left">
+            <div class="table-card">
+              <table class="caja-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"></th>
+                    <th>Hora</th>
+                    <th>Usuario</th>
+                    <th>Detalle</th>
+                    <th>Observación</th>
+                    <th>Medio de Pago</th>
+                    <th style="text-align: right;">Monto</th>
+                  </tr>
+                </thead>
+                <tbody id="caja-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- RIGHT: Tabs & Movement forms -->
+          <div class="caja-right">
+            <div class="tabs-hdr">
+              <button class="tab-btn active" id="tab-mov" onclick="switchTab('mov')">MOVIMIENTO DE CAJA</button>
+              <button class="tab-btn" id="tab-cierre" onclick="switchTab('cierre')">CIERRE DE TURNO</button>
+            </div>
+            
+            <div class="tab-body" id="body-mov">
+              <div style="margin-bottom: 20px;">
+                <label class="form-label">Tipo de movimiento</label>
+                <select id="sel-tipo-mov" class="text-input" onchange="onMovTypeChange(this.value)" style="font-weight: 600; padding: 10px 14px; cursor: pointer;">
+                  <option value="retiro">Retiro</option>
+                  <option value="cobro">Cobro a clientes</option>
+                  <option value="ingreso">Ingreso por otros motivos</option>
+                  <option value="egreso">Egreso por otros motivos</option>
+                </select>
+              </div>
+              
+              <!-- Client search box (Visible when 'cobro' is selected) -->
+              <div id="caja-cliente-search-box" style="display: none; margin-bottom: 20px; position: relative;">
+                <label class="form-label" for="inp-cliente-search">Buscar Cliente (Nombre o CUIT)</label>
+                <input type="text" id="inp-cliente-search" class="text-input" placeholder="Escribí nombre o CUIT..." oninput="filtrarClientes(this.value)">
+                <div id="clientes-sug-list" style="position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--g200); border-radius: var(--r); z-index: 10; box-shadow: var(--sh-lg); display: none; max-height: 200px; overflow-y: auto;">
+                  <!-- Suggestions populated dynamically -->
+                </div>
+              </div>
+              
+              <!-- Standard movement fields (Monto, Obs) -->
+              <div id="standard-mov-fields">
+                <div style="margin-bottom: 24px;">
+                  <label class="form-label" for="inp-monto">Monto</label>
+                  <div class="monto-input-wrapper">
+                    <span class="monto-prefix">$</span>
+                    <input type="number" id="inp-monto" class="monto-input" placeholder="0.00" step="0.01" min="0">
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                  <label class="form-label" for="inp-obs">Observación (Opcional)</label>
+                  <input type="text" id="inp-obs" class="text-input" placeholder="Ej: Pago de viáticos, reintegro de flete, etc.">
+                </div>
+                
+                <button class="btn-guardar" onclick="guardarMovimiento()">
+                  <span style="font-size:16px; margin-right:6px;">💾</span> GUARDAR
+                </button>
+              </div>
+            </div>
+            
+            <div class="tab-body" id="body-cierre" style="display: none;">
+              <div class="cierre-summary">
+                
+                <div style="font-size: 11px; font-weight: 700; color: var(--g400); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.05em;">Medios de pago</div>
+                <div class="table-card" style="border: 1.5px solid var(--g200); box-shadow: none; margin-bottom: 20px;">
+                  <div class="cierre-row" style="padding: 12px 16px; border-bottom: 1px solid var(--g100);">
+                    <span style="font-weight: 600;">Efectivo</span>
+                    <span id="lbl-estimado" style="font-weight: 700;">$44.200,00</span>
+                  </div>
+                  <div class="cierre-row" style="padding: 12px 16px; border-bottom: 1px solid var(--g100);">
+                    <span>Mercado Pago</span>
+                    <span id="lbl-cierre-mp" style="font-weight: 700;">$0,00</span>
+                  </div>
+                  <div class="cierre-row" style="padding: 12px 16px; border-bottom: 1px solid var(--g100);">
+                    <span>Transferencia Bancaria</span>
+                    <span id="lbl-cierre-transf" style="font-weight: 700;">$0,00</span>
+                  </div>
+                  <div class="cierre-row" style="padding: 12px 16px; border-bottom: 1px solid var(--g100);">
+                    <span>Tarjeta de Crédito</span>
+                    <span id="lbl-cierre-tc" style="font-weight: 700;">$0,00</span>
+                  </div>
+                  <div class="cierre-row" style="padding: 12px 16px; border-bottom: 1px solid var(--g100);">
+                    <span>Tarjeta de Débito</span>
+                    <span id="lbl-cierre-td" style="font-weight: 700;">$0,00</span>
+                  </div>
+                  <div class="cierre-row" style="padding: 12px 16px;">
+                    <span style="color: var(--blue); font-weight: 600;">Cuenta Corriente</span>
+                    <span id="lbl-cierre-cc" style="color: var(--blue); font-weight: 700;">$0,00</span>
+                  </div>
+                </div>
+
+                <!-- Arqueo section -->
+                <div style="background: var(--g50); border: 1.5px solid var(--g200); border-radius: var(--rl); padding: 18px; margin-bottom: 20px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <label class="form-label" style="margin-bottom:0; font-weight: 700; color: var(--navy);">Efectivo Real en Caja (Arqueo)</label>
+                    <button class="btn btn-sec" style="padding: 4px 10px; font-size: 11px; display:flex; align-items:center; gap:4px; font-weight: 700; height: auto;" onclick="openArqueoModal()">
+                      🧮 Realizar arqueo
+                    </button>
+                  </div>
+                  <div class="monto-input-wrapper">
+                    <span class="monto-prefix">$</span>
+                    <input type="number" id="inp-real" class="monto-input" value="0" oninput="calcularDiferencia()">
+                  </div>
+                  <div style="border-top: 1.5px dashed var(--g200); margin-top: 16px; padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <div class="cierre-row" style="font-size: 13px; color: var(--g700);">
+                      <span>Saldo Teórico (Con Efectivo):</span>
+                      <span id="lbl-saldo-teorico" style="font-weight: 700; color: var(--g800);">$0,00</span>
+                    </div>
+                    <div class="cierre-row" style="font-size: 13px; color: var(--g700);">
+                      <span>Saldo Actual (Con Arqueo):</span>
+                      <span id="lbl-saldo-actual" style="font-weight: 700; color: var(--g800);">$0,00</span>
+                    </div>
+                    <div class="cierre-row" style="margin-top: 6px; font-weight: 700; font-size: 14.5px; border-top: 1px solid var(--g100); padding-top: 6px;">
+                      <span>Diferencia:</span>
+                      <span id="lbl-diferencia" style="color: var(--green); font-weight: bold;">$0,00</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <button class="btn-cerrar-turno" onclick="ejecutarCierreTurno()">
+                  🔒 CONFIRMAR CIERRE DE TURNO
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- POPUP REGISTRAR COBRO (Panel Cobro) -->
+  <div class="overlay" id="panel-cobro" onclick="if(event.target===this)closeCobro()">
+    <div class="modal" style="width: 520px; max-height: 90vh; display: flex; flex-direction: column;">
+      <div class="mhdr">
+        <div style="flex: 1; text-align: left;">
+          <h3 style="font-size: 15px; font-weight: 700; color: var(--navy); margin: 0;">Registrar Cobro</h3>
+          <div style="font-size: 12px; color: var(--g600); margin-top: 2px;" id="panel-cobro-cliente">Cliente: -</div>
+        </div>
+        <button class="mhdr-x" onclick="closeCobro()">✕</button>
+      </div>
+      <div class="mbody" style="overflow-y: auto; flex: 1; padding: 20px;">
+        <div class="fst">Datos del pago</div>
+
+        <div class="fld" style="margin-bottom:14px">
+          <div class="fld-wrap"><label>Fecha</label><input type="date" id="cobro-fecha" value="2026-06-10" /></div>
+        </div>
+
+        <div class="fst" style="margin-top:20px; margin-bottom:8px">Formas de pago</div>
+        <div id="payment-methods-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px">
+          <!-- Se rellena dinámicamente -->
+        </div>
+
+        <button type="button" class="btn" onclick="addPaymentRow()"
+          style="width:100%; border:1.5px dashed var(--acc); background:none; color:var(--acc); font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:14px">
+          <span>+</span> Agregar forma de pago
+        </button>
+
+        <div style="background:var(--g50); border:1px solid var(--g200); border-radius:var(--r); padding:10px 12px; margin-bottom:14px; display:flex; justify-content:space-between; font-size:13.5px; font-weight:700">
+          <span>Total registrado:</span>
+          <span id="payment-total-sum" style="color:var(--green)">$0,00</span>
+        </div>
+
+        <div class="fld" style="margin-bottom:14px">
+          <div class="fld-wrap"><label>Observación (opcional)</label><input type="text" id="cobro-obs" placeholder="Ej: Pago quincenal, anticipo de pedido, etc." /></div>
+        </div>
+
+        <div class="ai" style="margin-top:4px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          El cobro se acredita al saldo del cliente en forma inmediata. Aparecerá como «Recibo de Cobro» en el historial de la Caja.
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="btn btn-sec" onclick="closeCobro()">Cancelar</button>
+        <button class="btn btn-pri" style="background:var(--green); color:#fff;" onclick="confirmarCobro()">Confirmar cobro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP ARQUEO DE EFECTIVO (Banknote Counter) -->
+  <div class="overlay" id="mo-arqueo" onclick="if(event.target===this)closeModal('mo-arqueo')">
+    <div class="modal" style="width: 580px; max-height: 90vh; display: flex; flex-direction: column;">
+      <div class="mhdr">
+        <div style="flex: 1; text-align: left;">
+          <h3 style="font-size: 15px; font-weight: 700; color: var(--navy); margin: 0;">Arqueo de Efectivo</h3>
+          <div style="font-size: 12px; color: var(--g600); margin-top: 2px;">Calculadora de desglose de billetes</div>
+        </div>
+        <button class="mhdr-x" onclick="closeModal('mo-arqueo')">✕</button>
+      </div>
+      <div class="mbody" style="overflow-y: auto; flex: 1; padding: 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <!-- Left Denominations -->
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="billete-row" data-val="20000">
+              <span class="billete-lbl">$20.000</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="10000">
+              <span class="billete-lbl">$10.000</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="5000">
+              <span class="billete-lbl">$5.000</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="2000">
+              <span class="billete-lbl">$2.000</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="1000">
+              <span class="billete-lbl">$1.000</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="500">
+              <span class="billete-lbl">$500</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+          </div>
+          <!-- Right Denominations -->
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="billete-row" data-val="200">
+              <span class="billete-lbl">$200</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="100">
+              <span class="billete-lbl">$100</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="50">
+              <span class="billete-lbl">$50</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="20">
+              <span class="billete-lbl">$20</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+            <div class="billete-row" data-val="10">
+              <span class="billete-lbl">$10</span>
+              <input type="number" class="billete-qty text-input" placeholder="0" min="0" oninput="calcArqueoRow(this)" style="width: 90px; text-align: center; padding: 6px;">
+              <span class="billete-subtotal" style="width: 110px; text-align: right; font-weight: 700; color: var(--g600);">$0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--navy); border-radius: var(--r); padding: 14px 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; color: #fff;">
+          <span style="font-weight: 600; font-size: 13.5px;">TOTAL CALCULADO:</span>
+          <span id="lbl-arqueo-total" style="font-size: 18px; font-weight: 700; color: #a78bfa;">$0,00</span>
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="btn btn-sec" onclick="closeModal('mo-arqueo')">Cancelar</button>
+        <button class="btn btn-pri" style="background: var(--green);" onclick="aplicarArqueo()">Aplicar Arqueo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cierre Exitoso -->
+  <div class="overlay" id="mo-cierre-exito" onclick="if(event.target===this)closeModal('mo-cierre-exito')">
+    <div class="modal" style="width:420px">
+      <div class="mhdr"><span>🔒</span>
+        <h3>Cierre de Turno Exitoso</h3><button class="mhdr-x" onclick="closeModal('mo-cierre-exito')">✕</button>
+      </div>
+      <div class="mbody" style="text-align: center;">
+        <div style="font-size: 40px; margin-bottom: 12px;">🎉</div>
+        <h4 style="font-size: 16px; color: var(--navy); margin-bottom: 8px;">¡El turno TUR 0012 ha sido cerrado!</h4>
+        <p style="font-size: 13.5px; color: var(--g600); margin-bottom: 18px;">Se generó la planilla de cierre con el desglose de efectivo, medios electrónicos y la cuenta corriente.</p>
+        <div class="table-card" style="background: var(--g50); padding: 14px; text-align: left; font-size: 12.5px; margin-bottom: 10px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>Saldo Teórico:</span><b id="m-est">$44.200</b></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>Saldo Actual:</span><b id="m-real">$44.200</b></div>
+          <div style="display:flex; justify-content:space-between;"><span>Diferencia:</span><b id="m-dif" style="color: var(--green);">$0</b></div>
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="btn btn-sec" onclick="closeModal('mo-cierre-exito')">Cerrar</button>
+        <button class="btn btn-pri" onclick="descargarReporte()">🖨 Descargar Planilla</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    var fmt = function (n) { return '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 2 }); };
+    var _tt; 
+    function toast(m, t) { 
+      var el = document.getElementById('toast'); 
+      el.textContent = m; 
+      el.className = 'on' + (t ? ' ' + t : ''); 
+      clearTimeout(_tt); 
+      _tt = setTimeout(function () { el.className = ''; }, 2600); 
+    }
+    
+    function openModal(id) { document.getElementById(id).classList.add('on'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('on'); }
+
+    // Client database
+    var CLIENTES = [
+      { nombre: 'Distribuidora El Sol', cuit: '30-11223344-5' },
+      { nombre: 'Heladería Palermo', cuit: '30-55667788-9' },
+      { nombre: 'Kiosco Central', cuit: '30-99887766-5' },
+      { nombre: 'Mayorista Norte', cuit: '30-44332211-0' }
+    ];
+
+    // Mock initial transactions data
+    var DEFAULT_TRANSACTIONS = [
+      { id: 1, hora: '29/06/2026 15:10:22', user: 'Martín García', tipo: 'Factura', desc: 'Factura FAC-0024 · Mayorista Norte', medio: 'cc', monto: 44400, flow: 'in' },
+      { id: 2, hora: '29/06/2026 14:45:12', user: 'Martín García', tipo: 'Recibo', desc: 'Recibo REC-0012 · Distribuidora El Sol', medio: 'Mercado Pago', monto: 33600, flow: 'in', breakdown: { 'Mercado Pago': 33600 } },
+      { id: 3, hora: '29/06/2026 13:20:18', user: 'Martín García', tipo: 'Recibo', desc: 'Recibo REC-0011 · Heladería Palermo', medio: 'Efectivo', monto: 29200, flow: 'in', cashPortion: 29200, breakdown: { 'Efectivo': 29200 } },
+      { id: 4, hora: '29/06/2026 11:15:40', user: 'Martín García', tipo: 'Factura', desc: 'Factura FAC-0023 · Kiosco Central', medio: 'cc', monto: 16800, flow: 'in' },
+      { id: 5, hora: '29/06/2026 10:30:25', user: 'Martín García', tipo: 'Recibo', desc: 'Recibo REC-0010 · Mayorista Norte', medio: 'Tarjeta de Crédito', monto: 33600, flow: 'in', breakdown: { 'Tarjeta de crédito': 33600 } },
+      { id: 6, hora: '29/06/2026 09:12:05', user: 'Martín García', tipo: 'Recibo', desc: 'Recibo REC-0009 · Distribuidora El Sol', medio: 'Tarjeta de Débito', monto: 12000, flow: 'in', breakdown: { 'Tarjeta de débito': 12000 } },
+      { id: 7, hora: '29/06/2026 08:30:00', user: 'Martín García', tipo: 'Apertura de caja', desc: 'Apertura de caja · Saldo Turno Anterior', medio: 'Efectivo', monto: 15000, flow: 'open', cashPortion: 15000 }
+    ];
+
+    var TRANSACTIONS = [];
+    var selectedClientName = '';
+    var payRowCounter = 0;
+
+    // Load from local storage
+    if (localStorage.getItem('CAJA_TRANSACTIONS')) {
+      try {
+        TRANSACTIONS = JSON.parse(localStorage.getItem('CAJA_TRANSACTIONS'));
+      } catch (e) {
+        TRANSACTIONS = DEFAULT_TRANSACTIONS.slice();
+      }
+    } else {
+      TRANSACTIONS = DEFAULT_TRANSACTIONS.slice();
+      persistData();
+    }
+
+    function persistData() {
+      localStorage.setItem('CAJA_TRANSACTIONS', JSON.stringify(TRANSACTIONS));
+    }
+
+    // Render table
+    function renderTable() {
+      var tbody = document.getElementById('caja-tbody');
+      tbody.innerHTML = TRANSACTIONS.map(function(t) {
+        var icon = '';
+        if (t.flow === 'in') {
+          if (t.medio === 'cc') {
+            icon = '<div class="icon-up" style="background:var(--blue-s); color:var(--blue);">➡</div>';
+          } else {
+            icon = '<div class="icon-up">⬆</div>';
+          }
+        } else if (t.flow === 'out') {
+          icon = '<div class="icon-down">⬇</div>';
+        } else {
+          icon = '<div class="icon-open">🔄</div>';
+        }
+
+        var getBadgeHTML = function(medioName) {
+          var bg = 'var(--g100)';
+          var fg = 'var(--g600)';
+          var cleanName = medioName;
+          
+          if (medioName === 'cc') {
+            return '<span style="background:var(--blue-s); color:var(--blue); font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; text-transform:uppercase;">Cuenta Corriente</span>';
+          } else if (medioName === 'Efectivo') {
+            bg = 'var(--green-s)'; fg = 'var(--green)';
+          } else if (medioName === 'Mercado Pago') {
+            bg = '#e0f2fe'; fg = '#0369a1';
+          } else if (medioName === 'Tarjeta de Crédito' || medioName === 'Tarjeta de crédito') {
+            bg = '#f3e8ff'; fg = '#6b21a8';
+            cleanName = 'Tarjeta de Crédito';
+          } else if (medioName === 'Tarjeta de Débito' || medioName === 'Tarjeta de débito') {
+            bg = '#fef3c7'; fg = '#92400e';
+            cleanName = 'Tarjeta de Débito';
+          } else if (medioName === 'Transferencia bancaria' || medioName === 'Transferencia Bancaria') {
+            bg = '#e2e8f0'; fg = '#475569';
+            cleanName = 'Transferencia';
+          } else if (medioName === 'Múltiple') {
+            bg = '#fce7f3'; fg = '#be185d';
+          }
+          return '<span style="background:' + bg + '; color:' + fg + '; font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; white-space: nowrap;">' + cleanName + '</span>';
+        };
+
+        var medioBadge = '';
+        if (t.breakdown && Object.keys(t.breakdown).length > 0) {
+          var badges = [];
+          for (var key in t.breakdown) {
+            if (t.breakdown.hasOwnProperty(key) && t.breakdown[key] > 0) {
+              badges.push(getBadgeHTML(key));
+            }
+          }
+          if (badges.length > 0) {
+            medioBadge = '<div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-start;">' + badges.join('') + '</div>';
+          } else {
+            medioBadge = getBadgeHTML(t.medio);
+          }
+        } else {
+          medioBadge = getBadgeHTML(t.medio);
+        }
+
+        return '<tr>' +
+          '  <td>' + icon + '</td>' +
+          '  <td style="color:var(--g600); font-family:monospace;">' + t.hora + '</td>' +
+          '  <td>' + t.user + '</td>' +
+          '  <td style="font-weight:600;">' + t.tipo + '</td>' +
+          '  <td>' + t.desc + '</td>' +
+          '  <td>' + medioBadge + '</td>' +
+          '  <td style="text-align:right; font-weight:700; font-size:13.5px;' + (t.flow === 'out' ? 'color:var(--red);' : (t.medio === 'cc' ? 'color:var(--blue);' : 'color:var(--g800);')) + '">' + (t.flow === 'out' ? '- ' : '') + fmt(t.monto) + '</td>' +
+          '</tr>';
+      }).join('');
+
+      updateCierreSummary();
+    }
+
+    // Switch tab
+    function switchTab(tab) {
+      document.getElementById('tab-mov').classList.toggle('active', tab === 'mov');
+      document.getElementById('tab-cierre').classList.toggle('active', tab === 'cierre');
+      
+      document.getElementById('body-mov').style.display = tab === 'mov' ? 'block' : 'none';
+      document.getElementById('body-cierre').style.display = tab === 'cierre' ? 'block' : 'none';
+    }
+
+    // Selector onchange
+    function onMovTypeChange(val) {
+      if (val === 'cobro') {
+        document.getElementById('caja-cliente-search-box').style.display = 'block';
+        document.getElementById('standard-mov-fields').style.display = 'none';
+        document.getElementById('inp-cliente-search').value = '';
+        document.getElementById('inp-cliente-search').focus();
+      } else {
+        document.getElementById('caja-cliente-search-box').style.display = 'none';
+        document.getElementById('standard-mov-fields').style.display = 'block';
+        document.getElementById('clientes-sug-list').style.display = 'none';
+      }
+    }
+
+    // Filter clients suggestions
+    function filtrarClientes(q) {
+      var list = document.getElementById('clientes-sug-list');
+      q = q.trim().toLowerCase();
+      if (!q) {
+        list.style.display = 'none';
+        return;
+      }
+
+      var filtered = CLIENTES.filter(function(c) {
+        return c.nombre.toLowerCase().indexOf(q) >= 0 || c.cuit.indexOf(q) >= 0;
+      });
+
+      list.innerHTML = filtered.map(function(c) {
+        return '<div class="sug-item" onclick="selectClientForCobro(\'' + c.nombre + '\')">' +
+          '  <div style="font-weight:600; color:var(--g800);">' + c.nombre + '</div>' +
+          '  <div style="font-size:11px; color:var(--g400); margin-top:2px;">CUIT: ' + c.cuit + '</div>' +
+          '</div>';
+      }).join('');
+
+      if (filtered.length > 0) {
+        list.style.display = 'block';
+      } else {
+        list.innerHTML = '<div style="padding:12px; font-size:12px; color:var(--g400); text-align:center;">No se encontraron clientes</div>';
+        list.style.display = 'block';
+      }
+    }
+
+    // Select Client -> Opens Registrar Cobro modal
+    function selectClientForCobro(nombre) {
+      selectedClientName = nombre;
+      document.getElementById('panel-cobro-cliente').textContent = 'Cliente: ' + nombre;
+      
+      // Prefill date with today
+      document.getElementById('cobro-fecha').value = new Date().toISOString().split('T')[0];
+      
+      // Clear observation
+      document.getElementById('cobro-obs').value = '';
+      
+      // Clear list and add 1 row
+      document.getElementById('payment-methods-list').innerHTML = '';
+      payRowCounter = 0;
+      addPaymentRow();
+
+      // Open Modal
+      openModal('panel-cobro');
+
+      // Clear search
+      document.getElementById('inp-cliente-search').value = '';
+      document.getElementById('clientes-sug-list').style.display = 'none';
+    }
+
+    // Add row to payment methods list
+    function addPaymentRow() {
+      payRowCounter++;
+      var id = 'pay-row-' + payRowCounter;
+      var list = document.getElementById('payment-methods-list');
+      var div = document.createElement('div');
+      div.className = 'pay-row';
+      div.id = id;
+
+      div.innerHTML = 
+        '<button type="button" onclick="removePaymentRow(\'' + id + '\')" style="position:absolute; right:8px; top:8px; background:none; border:none; cursor:pointer; color:var(--g400); font-weight:bold; font-size:12px;">✕</button>' +
+        '<div style="display:grid; grid-template-columns:1.2fr 1fr; gap:8px; margin-top:8px;">' +
+        '  <div class="fld" style="margin-bottom:0;">' +
+        '    <div class="fld-wrap">' +
+        '      <label>Forma de pago</label>' +
+        '      <select onchange="onPayMethodChange(this)" class="pay-method-select">' +
+        '        <option value="Efectivo">Efectivo</option>' +
+        '        <option value="Transferencia bancaria">Transferencia bancaria</option>' +
+        '        <option value="Tarjeta de débito">Tarjeta de débito</option>' +
+        '        <option value="Tarjeta de crédito">Tarjeta de crédito</option>' +
+        '        <option value="Mercado Pago">Mercado Pago</option>' +
+        '      </select>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div class="fld" style="margin-bottom:0;">' +
+        '    <div class="fld-wrap">' +
+        '      <label>Importe</label>' +
+        '      <input type="number" class="pay-amount-input" placeholder="0.00" step="0.01" min="0" oninput="updatePaymentTotal()"/>' +
+        '    </div>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="pay-ref-container fld" style="display:none; margin-top:4px; margin-bottom:0;">' +
+        '  <div class="fld-wrap">' +
+        '    <label>Referencia</label>' +
+        '    <input type="text" placeholder="N° transferencia o comprobante…" class="pay-ref-input"/>' +
+        '  </div>' +
+        '</div>';
+
+      list.appendChild(div);
+      updatePaymentTotal();
+    }
+
+    function removePaymentRow(id) {
+      var row = document.getElementById(id);
+      if (row) row.remove();
+      updatePaymentTotal();
+    }
+
+    function onPayMethodChange(select) {
+      var row = select.closest('.pay-row');
+      var refContainer = row.querySelector('.pay-ref-container');
+      if (select.value !== 'Efectivo') {
+        refContainer.style.display = 'block';
+      } else {
+        refContainer.style.display = 'none';
+      }
+    }
+
+    function updatePaymentTotal() {
+      var total = 0;
+      document.querySelectorAll('.pay-amount-input').forEach(function(inp) {
+        var val = parseFloat(inp.value) || 0;
+        total += val;
+      });
+      document.getElementById('payment-total-sum').textContent = fmt(total);
+    }
+
+    function closeCobro() {
+      closeModal('panel-cobro');
+      // Reset type select to retiro and hide search
+      document.getElementById('sel-tipo-mov').value = 'retiro';
+      onMovTypeChange('retiro');
+    }
+
+    // Confirm Cobro -> Create REC transaction
+    function confirmarCobro() {
+      var totalMonto = 0;
+      var cashMonto = 0;
+      var methodsUsed = [];
+      var rows = document.querySelectorAll('.pay-row');
+
+      var breakdown = {};
+      rows.forEach(function(row) {
+        var method = row.querySelector('.pay-method-select').value;
+        var amt = parseFloat(row.querySelector('.pay-amount-input').value) || 0;
+        if (amt > 0) {
+          totalMonto += amt;
+          if (methodsUsed.indexOf(method) < 0) {
+            methodsUsed.push(method);
+          }
+          if (method === 'Efectivo') {
+            cashMonto += amt;
+          }
+          breakdown[method] = (breakdown[method] || 0) + amt;
+        }
+      });
+
+      if (totalMonto <= 0) {
+        toast('Por favor registre al menos una forma de pago con importe mayor a cero.', 'err');
+        return;
+      }
+
+      var now = new Date();
+      var dateStr = String(now.getDate()).padStart(2, '0') + '/' +
+                    String(now.getMonth() + 1).padStart(2, '0') + '/' +
+                    now.getFullYear() + ' ' +
+                    String(now.getHours()).padStart(2, '0') + ':' +
+                    String(now.getMinutes()).padStart(2, '0') + ':' +
+                    String(now.getSeconds()).padStart(2, '0');
+
+      var mainMethod = methodsUsed.length === 1 ? methodsUsed[0] : (methodsUsed.length > 1 ? 'Múltiple' : 'Efectivo');
+      var obsVal = document.getElementById('cobro-obs').value.trim();
+      var nextRecNum = 'REC-00' + (TRANSACTIONS.filter(function(t) { return t.tipo === 'Recibo'; }).length + 1);
+
+      var description = nextRecNum + ' · Cobro a cliente: ' + selectedClientName + (obsVal ? ' · ' + obsVal : '');
+
+      var newRec = {
+        id: 'RC' + Date.now(),
+        hora: dateStr,
+        user: 'Martín García',
+        tipo: 'Recibo',
+        desc: description,
+        medio: mainMethod,
+        monto: totalMonto,
+        cashPortion: cashMonto,
+        breakdown: breakdown,
+        flow: 'in'
+      };
+
+      TRANSACTIONS.unshift(newRec);
+      persistData();
+      renderTable();
+      closeCobro();
+      toast('Cobro registrado y acreditado', 'ok');
+    }
+
+    // Guardar Movimiento Estándar (Retiro, Ingreso, Egreso)
+    function guardarMovimiento() {
+      var montoVal = parseFloat(document.getElementById('inp-monto').value);
+      var obsVal = document.getElementById('inp-obs').value.trim();
+
+      if (isNaN(montoVal) || montoVal <= 0) {
+        toast('Ingresá un monto válido mayor a cero', 'err');
+        return;
+      }
+
+      var now = new Date();
+      var dateStr = String(now.getDate()).padStart(2, '0') + '/' +
+                    String(now.getMonth() + 1).padStart(2, '0') + '/' +
+                    now.getFullYear() + ' ' +
+                    String(now.getHours()).padStart(2, '0') + ':' +
+                    String(now.getMinutes()).padStart(2, '0') + ':' +
+                    String(now.getSeconds()).padStart(2, '0');
+
+      var tipoName = '';
+      var descName = '';
+      var flowType = 'out';
+      var selectType = document.getElementById('sel-tipo-mov').value;
+
+      if (selectType === 'retiro') {
+        tipoName = 'Retiro';
+        descName = 'Retiro de Efectivo' + (obsVal ? ' · ' + obsVal : '');
+      } else if (selectType === 'ingreso') {
+        tipoName = 'Otros Ingresos';
+        descName = 'Ingreso de Efectivo' + (obsVal ? ' · ' + obsVal : '');
+        flowType = 'in';
+      } else if (selectType === 'egreso') {
+        tipoName = 'Otros Egresos';
+        descName = 'Egreso de Efectivo' + (obsVal ? ' · ' + obsVal : '');
+      }
+
+      var newId = TRANSACTIONS.length ? Math.max.apply(Math, TRANSACTIONS.map(function(o) { return o.id; })) + 1 : 1;
+      
+      var newMov = {
+        id: newId,
+        hora: dateStr,
+        user: 'Martín García',
+        tipo: tipoName,
+        desc: descName,
+        medio: 'Efectivo',
+        monto: montoVal,
+        flow: flowType
+      };
+
+      TRANSACTIONS.unshift(newMov);
+      persistData();
+      renderTable();
+
+      // Clear fields
+      document.getElementById('inp-monto').value = '';
+      document.getElementById('inp-obs').value = '';
+      toast('Movimiento registrado con éxito', 'ok');
+    }
+
+    // Cierre totals calculation
+    var totalEstimado = 44200;
+    var otrosMediosTotal = 0;
+
+    function updateCierreSummary() {
+      // 1. Apertura (Efectivo)
+      var apertura = 0;
+      var aperturaObj = TRANSACTIONS.find(function(t) { return t.tipo === 'Apertura de caja'; });
+      if (aperturaObj) {
+        apertura = aperturaObj.monto;
+      } else {
+        apertura = 15000;
+        var now = new Date();
+        var dateStr = String(now.getDate()).padStart(2, '0') + '/' +
+                      String(now.getMonth() + 1).padStart(2, '0') + '/' +
+                      now.getFullYear() + ' 08:30:00';
+        TRANSACTIONS.push({
+          id: 'AP' + Date.now(),
+          hora: dateStr,
+          user: 'Martín García',
+          tipo: 'Apertura de caja',
+          desc: 'Apertura de caja · Saldo Turno Anterior',
+          medio: 'Efectivo',
+          monto: 15000,
+          flow: 'open',
+          cashPortion: 15000
+        });
+        persistData();
+        renderTable();
+      }
+
+      // 2. Cobros en Efectivo (Recibos)
+      var recibosEfectivo = 0;
+      TRANSACTIONS.forEach(function(t) {
+        if (t.tipo === 'Recibo') {
+          if (t.medio === 'Efectivo') {
+            recibosEfectivo += t.monto;
+          } else if (t.cashPortion) {
+            recibosEfectivo += t.cashPortion;
+          }
+        }
+      });
+
+      // 3. Otros ingresos (Efectivo)
+      var otrosIngresos = 0;
+      TRANSACTIONS.forEach(function(t) {
+        if (t.tipo === 'Otros Ingresos' && t.medio === 'Efectivo') {
+          otrosIngresos += t.monto;
+        }
+      });
+
+      // 4. Otros egresos/retiros (Efectivo)
+      var otrosEgresos = 0;
+      TRANSACTIONS.forEach(function(t) {
+        if ((t.tipo === 'Retiro' || t.tipo === 'Otros Egresos') && t.medio === 'Efectivo') {
+          otrosEgresos += t.monto;
+        }
+      });
+
+      // 5. Total Estimado
+      totalEstimado = apertura + recibosEfectivo + otrosIngresos - otrosEgresos;
+      document.getElementById('lbl-estimado').textContent = fmt(totalEstimado);
+      
+      // Calculate sums for other payment methods
+      var mpTotal = 0;
+      var transfTotal = 0;
+      var tcTotal = 0;
+      var tdTotal = 0;
+      var ccTotal = 0;
+
+      TRANSACTIONS.forEach(function(t) {
+        if (t.tipo === 'Factura' && t.medio === 'cc') {
+          ccTotal += t.monto;
+        } else if (t.tipo === 'Recibo') {
+          if (t.breakdown) {
+            mpTotal += t.breakdown['Mercado Pago'] || 0;
+            transfTotal += t.breakdown['Transferencia bancaria'] || 0;
+            tcTotal += t.breakdown['Tarjeta de crédito'] || 0;
+            tdTotal += t.breakdown['Tarjeta de débito'] || 0;
+          } else {
+            if (t.medio === 'Mercado Pago') mpTotal += t.monto;
+            else if (t.medio === 'Transferencia bancaria') transfTotal += t.monto;
+            else if (t.medio === 'Tarjeta de crédito' || t.medio === 'Tarjeta de Crédito') tcTotal += t.monto;
+            else if (t.medio === 'Tarjeta de débito' || t.medio === 'Tarjeta de Débito') tdTotal += t.monto;
+          }
+        }
+      });
+
+      document.getElementById('lbl-cierre-mp').textContent = fmt(mpTotal);
+      document.getElementById('lbl-cierre-transf').textContent = fmt(transfTotal);
+      document.getElementById('lbl-cierre-tc').textContent = fmt(tcTotal);
+      document.getElementById('lbl-cierre-td').textContent = fmt(tdTotal);
+      document.getElementById('lbl-cierre-cc').textContent = fmt(ccTotal);
+      
+      otrosMediosTotal = mpTotal + transfTotal + tcTotal + tdTotal + ccTotal;
+
+      // Update real cash input value initially
+      document.getElementById('inp-real').value = '0';
+      calcularDiferencia();
+    }
+
+    function calcularDiferencia() {
+      var realVal = parseFloat(document.getElementById('inp-real').value) || 0;
+      
+      var saldoTeorico = totalEstimado + otrosMediosTotal;
+      var saldoActual = realVal + otrosMediosTotal;
+      var dif = saldoActual - saldoTeorico;
+
+      document.getElementById('lbl-saldo-teorico').textContent = fmt(saldoTeorico);
+      document.getElementById('lbl-saldo-actual').textContent = fmt(saldoActual);
+      
+      var lbl = document.getElementById('lbl-diferencia');
+
+      if (dif === 0) {
+        lbl.textContent = fmt(0);
+        lbl.style.color = 'var(--green)';
+      } else if (dif > 0) {
+        lbl.textContent = '+ ' + fmt(dif) + ' (Sobrante)';
+        lbl.style.color = 'var(--green)';
+      } else {
+        lbl.textContent = '-' + fmt(Math.abs(dif)) + ' (Faltante)';
+        lbl.style.color = 'var(--red)';
+      }
+    }
+
+    function ejecutarCierreTurno() {
+      var realVal = parseFloat(document.getElementById('inp-real').value) || 0;
+      
+      var saldoTeorico = totalEstimado + otrosMediosTotal;
+      var saldoActual = realVal + otrosMediosTotal;
+      var dif = saldoActual - saldoTeorico;
+
+      document.getElementById('m-est').textContent = fmt(saldoTeorico);
+      document.getElementById('m-real').textContent = fmt(saldoActual);
+      
+      var mDif = document.getElementById('m-dif');
+      if (dif === 0) {
+        mDif.textContent = fmt(0);
+        mDif.style.color = 'var(--green)';
+      } else if (dif > 0) {
+        mDif.textContent = '+ ' + fmt(dif) + ' (Sobrante)';
+        mDif.style.color = 'var(--green)';
+      } else {
+        mDif.textContent = '-' + fmt(Math.abs(dif)) + ' (Faltante)';
+        mDif.style.color = 'var(--red)';
+      }
+
+      openModal('mo-cierre-exito');
+    }
+
+    function descargarReporte() {
+      toast('Planilla PDF de Cierre descargada', 'ok');
+      closeModal('mo-cierre-exito');
+    }
+
+    // Banknote Counter / Arqueo Functions
+    function openArqueoModal() {
+      // Clear inputs
+      document.querySelectorAll('.billete-qty').forEach(function(inp) {
+        inp.value = '';
+        var row = inp.closest('.billete-row');
+        row.querySelector('.billete-subtotal').textContent = '$0,00';
+      });
+      document.getElementById('lbl-arqueo-total').textContent = '$0,00';
+      openModal('mo-arqueo');
+    }
+
+    function calcArqueoRow(input) {
+      var qty = parseInt(input.value) || 0;
+      var row = input.closest('.billete-row');
+      var val = parseInt(row.getAttribute('data-val')) || 0;
+      var sub = qty * val;
+      
+      row.querySelector('.billete-subtotal').textContent = fmt(sub);
+      
+      // Update total
+      var total = 0;
+      document.querySelectorAll('.billete-qty').forEach(function(inp) {
+        var q = parseInt(inp.value) || 0;
+        var v = parseInt(inp.closest('.billete-row').getAttribute('data-val')) || 0;
+        total += q * v;
+      });
+      document.getElementById('lbl-arqueo-total').textContent = fmt(total);
+    }
+
+    function aplicarArqueo() {
+      var total = 0;
+      document.querySelectorAll('.billete-qty').forEach(function(inp) {
+        var q = parseInt(inp.value) || 0;
+        var v = parseInt(inp.closest('.billete-row').getAttribute('data-val')) || 0;
+        total += q * v;
+      });
+      
+      document.getElementById('inp-real').value = total.toFixed(2);
+      calcularDiferencia();
+      closeModal('mo-arqueo');
+      toast('Arqueo de billetes aplicado', 'ok');
+    }
+
+    function resetCaja() {
+      if (confirm('¿Estás seguro de que querés reiniciar el historial de la caja? Se borrarán todos los movimientos registrados y se restaurarán los valores de prueba.')) {
+        localStorage.removeItem('CAJA_TRANSACTIONS');
+        TRANSACTIONS = DEFAULT_TRANSACTIONS.slice();
+        persistData();
+        renderTable();
+        if (document.getElementById('body-cierre').style.display === 'block') {
+          updateCierreSummary();
+        }
+        toast('Caja restablecida con éxito', 'ok');
+      }
+    }
+
+    // Init page
+    renderTable();
+  </script>
+</body>
+</html>

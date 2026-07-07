@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>SmartCloud POS · Monitor de Cobranzas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    :root {
+      --navy: #0d0030;
+      --navy2: #160048;
+      --acc: #6c4ff0;
+      --acc-s: rgba(108,79,240,.1);
+      --acc-s2: rgba(108,79,240,.18);
+      --g50: #f6f6fa;
+      --g100: #eeeef5;
+      --g200: #d8d8e5;
+      --g300: #babacf;
+      --g400: #8888a8;
+      --g600: #505068;
+      --g800: #18182c;
+      --green: #0f9e6e;
+      --green2: #0b7a54;
+      --green-s: rgba(15,158,110,.1);
+      --red: #d94040;
+      --red-s: rgba(217,64,64,.1);
+      --amber: #b87010;
+      --amber-s: rgba(184,112,16,.1);
+      --blue: #2563d4;
+      --blue-s: rgba(37,99,212,.1);
+      --r: 6px;
+      --rl: 10px;
+      --sh: 0 1px 4px rgba(0,0,0,.08);
+      --sh-lg: 0 8px 32px rgba(0,0,0,.14);
+      --ff: 'Segoe UI', system-ui, sans-serif;
+    }
+    html, body { height: 100%; overflow: hidden; font-family: var(--ff); font-size: 13px; color: var(--g800); background: var(--g50) }
+    body { display: flex; flex-direction: column }
+
+    /* TOPBAR */
+    #topbar { height: 46px; background: var(--navy); display: flex; align-items: center; padding: 0 14px; gap: 10px; flex-shrink: 0; z-index: 200 }
+    .logo b { font-size: 15px; color: #fff; font-weight: 700; letter-spacing: -.4px }
+    .logo b span { color: #a78bfa }
+    .logo small { font-size: 8px; color: rgba(255,255,255,.3); text-transform: uppercase; letter-spacing: .12em; display: block; margin-top: 1px }
+    .tbc { font-size: 9px; color: rgba(255,255,255,.4); line-height: 1.5 }
+    .tbc b { color: rgba(255,255,255,.78); font-size: 10px; display: block }
+    #tb-right { margin-left: auto; display: flex; align-items: center; gap: 10px }
+    .tb-user { text-align: right; font-size: 9px; color: rgba(255,255,255,.45); line-height: 1.5 }
+    .tb-user b { color: rgba(255,255,255,.82); font-size: 10px; display: block }
+    .av { width: 26px; height: 26px; background: var(--acc); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 9px; font-weight: 700 }
+
+    /* SHELL */
+    #shell { flex: 1; display: flex; overflow: hidden; min-height: 0 }
+
+    /* SIDEBAR */
+    #sidebar { width: 200px; background: var(--navy2); display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; border-right: 1px solid rgba(255,255,255,.06) }
+    .sb-section { padding: 14px 10px 4px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.3) }
+    .sb-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 11px; color: rgba(255,255,255,.5); cursor: pointer; border-radius: var(--r); margin: 1px 6px; transition: all .12s }
+    .sb-item:hover { background: rgba(255,255,255,.07); color: rgba(255,255,255,.85) }
+    .sb-item.act { background: rgba(108,79,240,.25); color: #c4b5fd }
+    .sb-item .ic { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0 }
+    .sb-item .lbl { flex: 1 }
+    .sb-item .cnt { font-size: 8px; background: rgba(255,255,255,.1); border-radius: 99px; padding: 1px 5px; font-weight: 700 }
+    .sb-item.act .cnt { background: var(--acc); color: #fff }
+    .sb-divider { height: 1px; background: rgba(255,255,255,.07); margin: 6px 12px }
+
+    /* PAGES */
+    #pages { flex: 1; overflow: hidden; display: flex; flex-direction: column }
+
+    /* TOOLBAR */
+    .mon-tb { background: #fff; border-bottom: 1px solid var(--g200); padding: 8px 12px; display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap }
+    .mon-tb-right { margin-left: auto; display: flex; gap: 5px; align-items: center; flex-shrink: 0 }
+
+    /* BUTTONS */
+    .btn { padding: 6px 14px; border-radius: var(--r); font-size: 11px; font-weight: 600; cursor: pointer; border: none; font-family: var(--ff); transition: all .12s; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px }
+    .btn-pri { background: var(--acc); color: #fff }
+    .btn-pri:hover { background: #5840d0 }
+    .btn-sec { background: var(--g100); color: var(--g800); border: 1px solid var(--g200) }
+    .btn-sec:hover { background: var(--g200) }
+    .btn-suc { background: var(--green); color: #fff }
+    .btn-suc:hover { background: var(--green2) }
+    .btn-sm { padding: 4px 10px; font-size: 10px }
+    .btn-xs { padding: 3px 7px; font-size: 9px }
+
+    /* FILTER BUTTONS */
+    .filt-btn { display: flex; align-items: center; gap: 3px; padding: 3px 9px; border: 1.5px solid var(--g200); border-radius: 99px; font-size: 10px; font-weight: 500; color: var(--g600); cursor: pointer; background: #fff; white-space: nowrap; position: relative; transition: all .12s }
+    .filt-btn:hover { border-color: var(--acc); color: var(--acc) }
+    .filt-btn.act { border-color: var(--acc); background: var(--acc-s); color: var(--acc); font-weight: 600 }
+
+    /* MAIN LAYOUT */
+    .cob-layout { flex: 1; display: flex; overflow: hidden; gap: 0 }
+
+    /* LEFT PANEL - CLIENTS */
+    .cob-left { width: 240px; flex-shrink: 0; border-right: 1px solid var(--g200); display: flex; flex-direction: column; background: #fff; overflow: hidden }
+    .cob-left-hdr { padding: 10px 12px 6px; border-bottom: 1px solid var(--g100); flex-shrink: 0 }
+    .cob-left-hdr h3 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--g400); margin-bottom: 6px }
+    .search-inp { width: 100%; padding: 5px 8px; border: 1.5px solid var(--g200); border-radius: var(--r); font-size: 11px; font-family: var(--ff); outline: none; color: var(--g800) }
+    .search-inp:focus { border-color: var(--acc) }
+    .cli-list { flex: 1; overflow-y: auto }
+    .cli-row { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--g100); transition: background .1s }
+    .cli-row:hover { background: var(--g50) }
+    .cli-row.sel { background: var(--acc-s); border-left: 3px solid var(--acc) }
+    .cli-row.sel .cli-name { color: var(--acc) }
+    .cli-name { font-size: 11px; font-weight: 600; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .cli-meta { font-size: 9px; color: var(--g400); display: flex; gap: 6px }
+    .cli-saldo { font-size: 10px; font-weight: 700; margin-top: 2px }
+    .saldo-neg { color: var(--red) }
+    .saldo-ok { color: var(--green) }
+    .cli-last { font-size: 9px; color: var(--g400) }
+
+    /* CENTER - CUENTA CORRIENTE */
+    .cob-center { flex: 1; display: flex; flex-direction: column; overflow: hidden }
+    .cc-hdr { padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--g200); flex-shrink: 0 }
+    .cc-hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px }
+    .cc-cli-name { font-size: 14px; font-weight: 700 }
+    .cc-actions { display: flex; gap: 6px }
+
+    /* CREDIT INFO BAR */
+    .cc-info-bar { display: flex; gap: 0; border: 1px solid var(--g200); border-radius: var(--r); overflow: hidden; margin-bottom: 8px }
+    .cc-info-cell { flex: 1; padding: 6px 10px; border-right: 1px solid var(--g200); text-align: center }
+    .cc-info-cell:last-child { border-right: none }
+    .cc-info-val { font-size: 13px; font-weight: 700 }
+    .cc-info-lbl { font-size: 8px; color: var(--g400); margin-top: 1px }
+    .cc-info-val.warn { color: var(--amber) }
+    .cc-info-val.danger { color: var(--red) }
+    .cc-info-val.ok { color: var(--green) }
+    .cc-info-val.last-pay { font-size: 11px; color: var(--g600) }
+
+    /* DATE FILTER BAR */
+    .cc-date-bar { display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--g50); border-bottom: 1px solid var(--g100); flex-shrink: 0 }
+    .cc-date-bar label { font-size: 10px; color: var(--g600); font-weight: 500 }
+    .date-inp { padding: 4px 7px; border: 1.5px solid var(--g200); border-radius: var(--r); font-size: 11px; font-family: var(--ff); outline: none; color: var(--g800) }
+    .date-inp:focus { border-color: var(--acc) }
+    .cc-date-bar .sep { color: var(--g300); font-size: 10px }
+
+    /* GRID */
+    .cc-grid-wrap { flex: 1; overflow-y: auto; padding: 10px 14px }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 11px }
+    .tbl th { text-align: left; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--g400); padding: 4px 8px; border-bottom: 2px solid var(--g200); background: var(--g50); white-space: nowrap }
+    .tbl td { padding: 6px 8px; border-bottom: 1px solid var(--g100); vertical-align: middle }
+    .tbl tr:hover td { background: var(--g50) }
+    .col-num { text-align: right }
+    .col-center { text-align: center }
+
+    /* SALDO ROWS */
+    .saldo-row td { background: var(--acc-s); font-weight: 700; font-size: 10px; border-top: 2px solid rgba(108,79,240,.2); border-bottom: 2px solid rgba(108,79,240,.2) }
+    .saldo-row .saldo-label { color: var(--acc); font-size: 9px; text-transform: uppercase; letter-spacing: .05em }
+    .saldo-row .saldo-val { color: var(--acc); font-size: 12px; font-weight: 800 }
+    .saldo-post-row td { background: rgba(15,158,110,.07); font-weight: 700; font-size: 10px; border-top: 2px solid rgba(15,158,110,.2); border-bottom: 2px solid rgba(15,158,110,.2) }
+    .saldo-post-row .saldo-label { color: var(--green); font-size: 9px; text-transform: uppercase; letter-spacing: .05em }
+    .saldo-post-row .saldo-val { color: var(--green); font-size: 12px; font-weight: 800 }
+
+    /* COMPROBANTE BADGES */
+    .comp-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; white-space: nowrap }
+    .comp-fac { background: var(--blue-s); color: var(--blue); border: 1px solid rgba(37,99,212,.2) }
+    .comp-rec { background: var(--green-s); color: var(--green); border: 1px solid rgba(15,158,110,.2) }
+    .comp-nc { background: var(--amber-s); color: var(--amber); border: 1px solid rgba(184,112,16,.2) }
+
+    /* ICON BUTTONS */
+    .icon-btn { background: none; border: 1.5px solid var(--g200); border-radius: var(--r); color: var(--g600); font-size: 10px; padding: 3px 6px; cursor: pointer; transition: all .12s }
+    .icon-btn:hover { border-color: var(--acc); color: var(--acc) }
+
+    /* RIGHT PANEL - REGISTRAR COBRO */
+    .cob-right { width: 300px; flex-shrink: 0; border-left: 1px solid var(--g200); display: flex; flex-direction: column; background: #fff; overflow: hidden }
+    .cob-right-hdr { padding: 10px 12px; border-bottom: 1px solid var(--g200); flex-shrink: 0; background: linear-gradient(135deg, #f0edff 0%, #fff 100%) }
+    .cob-right-hdr h3 { font-size: 11px; font-weight: 700; color: var(--acc); margin-bottom: 2px }
+    .cob-right-hdr p { font-size: 9px; color: var(--g400) }
+    .cob-right-body { flex: 1; overflow-y: auto; padding: 12px }
+
+    /* FORM */
+    .frow { margin-bottom: 10px }
+    .flbl { font-size: 10px; font-weight: 600; color: var(--g600); margin-bottom: 4px; display: block }
+    .finp { width: 100%; padding: 6px 8px; border: 1.5px solid var(--g200); border-radius: var(--r); font-size: 11px; font-family: var(--ff); outline: none; color: var(--g800); transition: border-color .12s }
+    .finp:focus { border-color: var(--acc) }
+    select.finp { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238888a8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; padding-right: 24px; }
+
+    /* PAYMENT METHODS */
+    .pay-methods { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px }
+    .pay-method { border: 1.5px solid var(--g200); border-radius: var(--r); overflow: hidden }
+    .pay-method-hdr { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--g50); cursor: pointer }
+    .pay-method-hdr:hover { background: var(--g100) }
+    .pay-method-type { font-size: 10px; font-weight: 600; flex: 1 }
+    .pay-method-amount { font-size: 11px; font-weight: 700; color: var(--green) }
+    .pay-method-del { background: none; border: none; color: var(--red); cursor: pointer; font-size: 12px; padding: 0 2px }
+    .pay-method-body { padding: 8px 10px; border-top: 1px solid var(--g100) }
+
+    .add-pay-btn { width: 100%; padding: 6px; border: 1.5px dashed var(--g300); border-radius: var(--r); background: none; font-size: 10px; font-weight: 600; color: var(--g400); cursor: pointer; transition: all .12s }
+    .add-pay-btn:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-s) }
+
+    /* TOTAL BAR */
+    .cob-right-foot { padding: 10px 12px; border-top: 1px solid var(--g200); flex-shrink: 0 }
+    .total-bar { background: var(--g50); border: 1px solid var(--g200); border-radius: var(--r); padding: 8px 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center }
+    .total-bar-lbl { font-size: 10px; color: var(--g600); font-weight: 500 }
+    .total-bar-val { font-size: 14px; font-weight: 800; color: var(--acc) }
+
+    /* EMPTY STATE */
+    .empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--g400); padding: 30px; text-align: center }
+    .empty-state-ic { font-size: 32px; opacity: .4 }
+    .empty-state p { font-size: 11px; line-height: 1.6; max-width: 200px }
+
+    /* MODAL */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; align-items: center; justify-content: center; z-index: 1000 }
+    .overlay.on { display: flex }
+    .modal { background: #fff; border-radius: var(--rxl, 14px); box-shadow: var(--sh-lg); overflow: hidden; max-height: 90vh; display: flex; flex-direction: column; min-width: 380px }
+    .mhdr { padding: 14px 16px; border-bottom: 1px solid var(--g200); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0 }
+    .mhdr h3 { font-size: 13px; font-weight: 700 }
+    .mhdr-x { background: none; border: none; cursor: pointer; color: var(--g400); font-size: 16px; line-height: 1 }
+    .mbody { padding: 14px 16px; overflow-y: auto; flex: 1 }
+    .mfoot { padding: 10px 16px; border-top: 1px solid var(--g200); display: flex; justify-content: flex-end; gap: 8px; flex-shrink: 0 }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 18px; right: 18px; background: var(--g800); color: #fff; font-size: 11px; font-weight: 600; padding: 8px 14px; border-radius: var(--r); box-shadow: var(--sh-lg); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9999 }
+    #toast.on { opacity: 1 }
+    #toast.ok { background: var(--green) }
+    #toast.err { background: var(--red) }
+
+    .badge { display: inline-flex; align-items: center; gap: 3px; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 99px; white-space: nowrap }
+    .b-pend { background: var(--amber-s); color: var(--amber); border: 1px solid rgba(184,112,16,.25) }
+    .b-ok { background: var(--green-s); color: var(--green); border: 1px solid rgba(15,158,110,.2) }
+    .b-venc { background: var(--red-s); color: var(--red); border: 1px solid rgba(217,64,64,.2) }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="logo"><b>Smart<span>Cloud</span></b><small>POS · Mayorista</small></div>
+  <div class="tbc"><b>GSFC-413/414</b>Monitor de Cobranzas</div>
+  <div id="tb-right">
+    <div class="tb-user"><b>García, M.</b>Vendedor</div>
+    <div class="av">GM</div>
+  </div>
+</div>
+
+<!-- SHELL -->
+<div id="shell">
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div class="sb-section">Módulos</div>
+    <div class="sb-item" onclick="toast('Módulo Pedidos','')"><span class="ic">📋</span><span class="lbl">Pedidos</span><span class="cnt">11</span></div>
+    <div class="sb-item act"><span class="ic">💰</span><span class="lbl">Cobranzas</span><span class="cnt">3</span></div>
+    <div class="sb-item" onclick="toast('Módulo Clientes','')"><span class="ic">👥</span><span class="lbl">Clientes</span></div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">Reportes</div>
+    <div class="sb-item" onclick="toast('Módulo Deudas','')"><span class="ic">📊</span><span class="lbl">Deudas</span></div>
+    <div class="sb-item" onclick="toast('Módulo Cheques','')"><span class="ic">🏦</span><span class="lbl">Cheques</span><span class="cnt">2</span></div>
+  </div>
+
+  <!-- PAGES -->
+  <div id="pages">
+
+    <!-- TOOLBAR -->
+    <div class="mon-tb">
+      <span style="font-size:11px;font-weight:700;color:var(--g800)">💰 Cuentas Corrientes</span>
+      <div style="width:1px;height:18px;background:var(--g200);margin:0 4px"></div>
+      <button class="filt-btn act" id="filt-pend" onclick="setFilt('pend',this)">⏳ Pendientes</button>
+      <button class="filt-btn" id="filt-venc" onclick="setFilt('venc',this)">🔴 Vencidos</button>
+      <button class="filt-btn" id="filt-todos" onclick="setFilt('todos',this)">Todos</button>
+      <div class="mon-tb-right">
+        <button class="btn btn-pri btn-sm" onclick="abrirRegistroCobro()">+ Registrar cobro</button>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="cob-layout">
+
+      <!-- LEFT: CLIENT LIST -->
+      <div class="cob-left">
+        <div class="cob-left-hdr">
+          <h3>Clientes</h3>
+          <input class="search-inp" type="search" placeholder="Buscar cliente…" oninput="filterClients(this.value)" id="cli-search" />
+        </div>
+        <div class="cli-list" id="cli-list"></div>
+      </div>
+
+      <!-- CENTER: CUENTA CORRIENTE -->
+      <div class="cob-center">
+        <!-- Empty state -->
+        <div class="empty-state" id="cc-empty">
+          <div class="empty-state-ic">💳</div>
+          <p>Seleccioná un cliente para ver su cuenta corriente y movimientos.</p>
+        </div>
+
+        <!-- Cuenta corriente content -->
+        <div id="cc-content" style="display:none;flex:1;display:none;flex-direction:column;overflow:hidden">
+          <!-- Header info -->
+          <div class="cc-hdr">
+            <div class="cc-hdr-top">
+              <div>
+                <div class="cc-cli-name" id="cc-cli-name">—</div>
+                <div style="font-size:9px;color:var(--g400);margin-top:2px" id="cc-cli-code">—</div>
+              </div>
+              <div class="cc-actions">
+                <button class="btn btn-sec btn-sm" onclick="toast('PDF generado','ok')">🖨 Extracto PDF</button>
+                <button class="btn btn-pri btn-sm" onclick="abrirRegistroCobro()">+ Cobrar</button>
+              </div>
+            </div>
+            <div class="cc-info-bar">
+              <div class="cc-info-cell">
+                <div class="cc-info-val" id="cc-lim">$0</div>
+                <div class="cc-info-lbl">Límite crédito</div>
+              </div>
+              <div class="cc-info-cell">
+                <div class="cc-info-val danger" id="cc-saldo-total">$0</div>
+                <div class="cc-info-lbl">Saldo pendiente</div>
+              </div>
+              <div class="cc-info-cell">
+                <div class="cc-info-val" id="cc-disponible">$0</div>
+                <div class="cc-info-lbl">Crédito disponible</div>
+              </div>
+              <div class="cc-info-cell">
+                <div class="cc-info-val last-pay" id="cc-last-pay">—</div>
+                <div class="cc-info-lbl">Último cobro</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Date filter bar -->
+          <div class="cc-date-bar">
+            <label>📅 Período:</label>
+            <input type="date" class="date-inp" id="date-from" onchange="renderCC()" />
+            <span class="sep">→</span>
+            <input type="date" class="date-inp" id="date-to" onchange="renderCC()" />
+            <button class="filt-btn btn-xs" onclick="clearDates()">✕ Limpiar</button>
+          </div>
+
+          <!-- Grid -->
+          <div class="cc-grid-wrap" id="cc-grid-wrap">
+            <table class="tbl" id="cc-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Comprobante</th>
+                  <th class="col-num">Débito</th>
+                  <th class="col-num">Crédito</th>
+                  <th class="col-num">Saldo</th>
+                  <th class="col-center">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="cc-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end cob-layout -->
+  </div><!-- end pages -->
+</div><!-- end shell -->
+
+<!-- MODAL: Registrar Cobro -->
+<div class="overlay" id="mo-cobro" onclick="ovBg(event,'mo-cobro')">
+  <div class="modal" style="width:480px">
+    <div class="mhdr">
+      <h3 id="cobro-cli-lbl">💳 Registrar Cobro</h3>
+      <button class="mhdr-x" onclick="closeModal('mo-cobro')">✕</button>
+    </div>
+    <div class="mbody" style="padding:16px 20px">
+      <div id="cobro-form">
+        <div class="frow">
+          <label class="flbl">Fecha del cobro</label>
+          <input type="date" class="finp" id="cobro-fecha" />
+        </div>
+        <div class="frow">
+          <label class="flbl">Concepto / Referencia</label>
+          <input type="text" class="finp" id="cobro-concepto" placeholder="Ej: Cobro facturas junio…" />
+        </div>
+
+        <div style="font-size:10px;font-weight:700;color:var(--g600);margin-top:16px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+          <span>💳 Formas de Pago</span>
+          <button class="btn btn-sec btn-sm" style="padding:2px 8px; font-size:10px" onclick="addPayMethod()">+ Agregar</button>
+        </div>
+
+        <div class="pay-methods" id="pay-methods-list" style="margin-bottom:10px;"></div>
+
+        <button class="add-pay-btn" onclick="addPayMethod()">+ Agregar forma de pago</button>
+      </div>
+    </div>
+    <div class="mfoot" style="display:flex; flex-direction:column; gap:8px; padding:12px 20px">
+      <div class="total-bar" style="width:100%; margin:0 0 4px 0">
+        <span class="total-bar-lbl">Total a cobrar</span>
+        <span class="total-bar-val" id="cobro-total-disp">$0</span>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; width:100%">
+        <button class="btn btn-sec" onclick="closeModal('mo-cobro')">Cancelar</button>
+        <button class="btn btn-suc" onclick="confirmarCobro()">✓ Confirmar cobro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Ver/Imprimir comprobante -->
+<div class="overlay" id="mo-comp" onclick="ovBg(event,'mo-comp')">
+  <div class="modal" style="width:460px">
+    <div class="mhdr">
+      <h3 id="mo-comp-title">Comprobante</h3>
+      <button class="mhdr-x" onclick="closeModal('mo-comp')">✕</button>
+    </div>
+    <div class="mbody" id="mo-comp-body"></div>
+    <div class="mfoot">
+      <button class="btn btn-sec" onclick="closeModal('mo-comp')">Cerrar</button>
+      <button class="btn btn-pri btn-sm" onclick="toast('PDF abierto en nueva pestaña','ok');closeModal('mo-comp')">🖨 Imprimir PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+  // ── DATA ──
+  var ME = 'García, M.';
+  function fmt(n) { return '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 0 }); }
+
+  var CLIENTES = [
+    { cod: 'CLI-001', nombre: 'Distribuidora El Sol', limite: 150000, zona: 'Centro' },
+    { cod: 'CLI-002', nombre: 'Heladería Palermo', limite: 80000, zona: 'Norte' },
+    { cod: 'CLI-003', nombre: 'Kiosco Central', limite: 50000, zona: 'Sur' },
+    { cod: 'CLI-004', nombre: 'Mayorista Norte', limite: 200000, zona: 'Norte' },
+    { cod: 'CLI-005', nombre: 'Super Economía', limite: 120000, zona: 'Centro' },
+  ];
+
+  // Movimientos: tipo fac=factura, rec=recibo, nc=nota de crédito
+  var MOVIMIENTOS = {
+    'CLI-001': [
+      { id:'FAC-0010', fecha:'2026-05-05', tipo:'fac', num:'FAC-0010', debito:28000, credito:0 },
+      { id:'FAC-0011', fecha:'2026-05-18', tipo:'fac', num:'FAC-0011', debito:15600, credito:0 },
+      { id:'REC-0006', fecha:'2026-05-25', tipo:'rec', num:'REC-0006', debito:0, credito:28000 },
+      { id:'FAC-0014', fecha:'2026-06-03', tipo:'fac', num:'FAC-0014', debito:32000, credito:0 },
+      { id:'NC-0003',  fecha:'2026-06-08', tipo:'nc',  num:'NC-0003',  debito:0, credito:5000 },
+      { id:'FAC-0018', fecha:'2026-06-15', tipo:'fac', num:'FAC-0018', debito:41000, credito:0 },
+      { id:'FAC-0022', fecha:'2026-06-20', tipo:'fac', num:'FAC-0022', debito:18400, credito:0 },
+    ],
+    'CLI-002': [
+      { id:'FAC-0009', fecha:'2026-05-10', tipo:'fac', num:'FAC-0009', debito:22000, credito:0 },
+      { id:'REC-0005', fecha:'2026-05-20', tipo:'rec', num:'REC-0005', debito:0, credito:22000 },
+      { id:'FAC-0012', fecha:'2026-06-01', tipo:'fac', num:'FAC-0012', debito:17000, credito:0 },
+      { id:'FAC-0019', fecha:'2026-06-18', tipo:'fac', num:'FAC-0019', debito:9500, credito:0 },
+    ],
+    'CLI-003': [
+      { id:'FAC-0013', fecha:'2026-05-28', tipo:'fac', num:'FAC-0013', debito:12000, credito:0 },
+      { id:'REC-0007', fecha:'2026-06-10', tipo:'rec', num:'REC-0007', debito:0, credito:12000 },
+      { id:'FAC-0020', fecha:'2026-06-19', tipo:'fac', num:'FAC-0020', debito:8800, credito:0 },
+      { id:'FAC-0023', fecha:'2026-06-22', tipo:'fac', num:'FAC-0023', debito:6200, credito:0 },
+    ],
+    'CLI-004': [
+      { id:'FAC-0007', fecha:'2026-04-20', tipo:'fac', num:'FAC-0007', debito:55000, credito:0 },
+      { id:'FAC-0008', fecha:'2026-05-02', tipo:'fac', num:'FAC-0008', debito:48000, credito:0 },
+      { id:'REC-0004', fecha:'2026-05-15', tipo:'rec', num:'REC-0004', debito:0, credito:55000 },
+      { id:'NC-0002',  fecha:'2026-05-22', tipo:'nc',  num:'NC-0002',  debito:0, credito:8000 },
+      { id:'FAC-0015', fecha:'2026-06-05', tipo:'fac', num:'FAC-0015', debito:62000, credito:0 },
+      { id:'FAC-0021', fecha:'2026-06-19', tipo:'fac', num:'FAC-0021', debito:29000, credito:0 },
+    ],
+    'CLI-005': [
+      { id:'FAC-0016', fecha:'2026-06-08', tipo:'fac', num:'FAC-0016', debito:44000, credito:0 },
+      { id:'REC-0008', fecha:'2026-06-22', tipo:'rec', num:'REC-0008', debito:0, credito:44000 },
+      { id:'FAC-0024', fecha:'2026-06-23', tipo:'fac', num:'FAC-0024', debito:19500, credito:0 },
+    ],
+  };
+
+  var selCli = null;
+  var filtActivo = 'pend';
+  var payMethods = [];
+  var payCount = 0;
+
+  // ── HELPERS ──
+  var _tt;
+  function toast(m, t) {
+    var el = document.getElementById('toast');
+    el.textContent = m; el.className = 'on' + (t ? ' ' + t : '');
+    clearTimeout(_tt); _tt = setTimeout(function() { el.classList.remove('on'); }, 2800);
+  }
+  function openModal(id) { document.getElementById(id).classList.add('on'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('on'); }
+  function ovBg(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+
+  function getSaldoTotal(cod) {
+    var movs = MOVIMIENTOS[cod] || [];
+    return movs.reduce(function(s, m) { return s + m.debito - m.credito; }, 0);
+  }
+
+  function getLastPago(cod) {
+    var movs = MOVIMIENTOS[cod] || [];
+    var recs = movs.filter(function(m){ return m.tipo === 'rec'; });
+    if (!recs.length) return null;
+    return recs.reduce(function(a, b){ return a.fecha > b.fecha ? a : b; });
+  }
+
+  // ── CLIENT LIST ──
+  function filterClients(q) {
+    q = (q||'').toLowerCase();
+    var rows = document.querySelectorAll('.cli-row');
+    rows.forEach(function(r){ r.style.display = r.dataset.search.indexOf(q) >= 0 ? '' : 'none'; });
+  }
+
+  function renderClientList() {
+    var list = document.getElementById('cli-list');
+    list.innerHTML = CLIENTES.map(function(c) {
+      var saldo = getSaldoTotal(c.cod);
+      var last = getLastPago(c.cod);
+      var lastTxt = last ? last.fecha : 'Sin cobros';
+      var saldoCls = saldo > c.limite * 0.8 ? 'saldo-neg' : saldo > 0 ? '' : 'saldo-ok';
+      var showFilt = filtActivo === 'todos' ||
+        (filtActivo === 'pend' && saldo > 0) ||
+        (filtActivo === 'venc' && saldo > c.limite);
+      return '<div class="cli-row" data-cod="' + c.cod + '" data-search="' + c.nombre.toLowerCase() + '" style="' + (showFilt ? '' : 'display:none') + '" onclick="selectCliente(\'' + c.cod + '\')">' +
+        '<div class="cli-name">' + c.nombre + '</div>' +
+        '<div class="cli-meta"><span>' + c.zona + '</span><span>·</span><span>' + c.cod + '</span></div>' +
+        '<div class="cli-saldo ' + saldoCls + '">' + fmt(saldo) + '</div>' +
+        '<div class="cli-last">Último cobro: ' + lastTxt + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function setFilt(tipo, btn) {
+    filtActivo = tipo;
+    document.querySelectorAll('.filt-btn').forEach(function(b){ b.classList.remove('act'); });
+    btn.classList.add('act');
+    renderClientList();
+  }
+
+  // ── SELECT CLIENT ──
+  function selectCliente(cod) {
+    selCli = cod;
+    document.querySelectorAll('.cli-row').forEach(function(r){
+      r.classList.toggle('sel', r.dataset.cod === cod);
+    });
+    var cli = CLIENTES.find(function(c){ return c.cod === cod; });
+    showCC(cli);
+  }
+
+  function showCC(cli) {
+    document.getElementById('cc-empty').style.display = 'none';
+    var cc = document.getElementById('cc-content');
+    cc.style.display = 'flex';
+
+    document.getElementById('cc-cli-name').textContent = cli.nombre;
+    document.getElementById('cc-cli-code').textContent = cli.cod + ' · Zona ' + cli.zona;
+
+    var saldo = getSaldoTotal(cli.cod);
+    var disp = cli.limite - saldo;
+    var last = getLastPago(cli.cod);
+
+    document.getElementById('cc-lim').textContent = fmt(cli.limite);
+    var saldoEl = document.getElementById('cc-saldo-total');
+    saldoEl.textContent = fmt(saldo);
+    saldoEl.className = 'cc-info-val ' + (saldo > cli.limite * 0.8 ? 'danger' : saldo > 0 ? 'warn' : 'ok');
+    var dispEl = document.getElementById('cc-disponible');
+    dispEl.textContent = fmt(Math.max(0, disp));
+    dispEl.className = 'cc-info-val ' + (disp < 0 ? 'danger' : disp < cli.limite * 0.2 ? 'warn' : 'ok');
+    document.getElementById('cc-last-pay').textContent = last ? last.fecha + ' · ' + fmt(last.credito) : 'Sin cobros';
+
+    // Default date range (current month)
+    var today = new Date();
+    var y = today.getFullYear(), m = String(today.getMonth()+1).padStart(2,'0');
+    var fromEl = document.getElementById('date-from');
+    var toEl = document.getElementById('date-to');
+    if (!fromEl.value) fromEl.value = y + '-' + m + '-01';
+    if (!toEl.value) toEl.value = today.toISOString().slice(0,10);
+
+    renderCC();
+  }
+
+  function clearDates() {
+    document.getElementById('date-from').value = '';
+    document.getElementById('date-to').value = '';
+    renderCC();
+  }
+
+  function renderCC() {
+    if (!selCli) return;
+    var movs = (MOVIMIENTOS[selCli] || []).slice().sort(function(a,b){ return a.fecha.localeCompare(b.fecha); });
+    var from = document.getElementById('date-from').value;
+    var to = document.getElementById('date-to').value;
+
+    // All movs up to from date → saldo anterior
+    var movsAntes = from ? movs.filter(function(m){ return m.fecha < from; }) : [];
+    var saldoAntes = movsAntes.reduce(function(s,m){ return s + m.debito - m.credito; }, 0);
+
+    // Movs in range
+    var movsRango = movs.filter(function(m){
+      if (from && m.fecha < from) return false;
+      if (to && m.fecha > to) return false;
+      return true;
+    });
+
+    var tbody = document.getElementById('cc-tbody');
+    var rows = '';
+
+    // Saldo anterior row (only if date filter active)
+    if (from || to) {
+      rows += '<tr class="saldo-row"><td colspan="4"><span class="saldo-label">Saldo anterior al ' + (from || '—') + '</span></td><td class="col-num saldo-val">' + fmt(saldoAntes) + '</td><td></td></tr>';
+    }
+
+    // Movement rows
+    var saldoCorriente = saldoAntes;
+    movsRango.forEach(function(m) {
+      saldoCorriente += m.debito - m.credito;
+      var compBadge = compBadgeHtml(m);
+      var saldoCls = saldoCorriente > 0 ? 'style="color:var(--red);font-weight:700"' : 'style="color:var(--green);font-weight:700"';
+      rows += '<tr>' +
+        '<td>' + m.fecha + '</td>' +
+        '<td>' + compBadge + '</td>' +
+        '<td class="col-num">' + (m.debito > 0 ? '<span style="color:var(--red)">' + fmt(m.debito) + '</span>' : '—') + '</td>' +
+        '<td class="col-num">' + (m.credito > 0 ? '<span style="color:var(--green)">' + fmt(m.credito) + '</span>' : '—') + '</td>' +
+        '<td class="col-num" ' + saldoCls + '>' + fmt(saldoCorriente) + '</td>' +
+        '<td class="col-center"><button class="icon-btn" onclick="verComp(\'' + m.id + '\')">👁 Ver</button></td>' +
+        '</tr>';
+    });
+
+    // Saldo posterior row
+    var saldoFinal = saldoCorriente;
+    if (from || to) {
+      rows += '<tr class="saldo-post-row"><td colspan="4"><span class="saldo-label">Saldo al ' + (to || 'hoy') + '</span></td><td class="col-num saldo-val">' + fmt(saldoFinal) + '</td><td></td></tr>';
+    } else {
+      rows += '<tr class="saldo-post-row"><td colspan="4"><span class="saldo-label">Saldo actual</span></td><td class="col-num saldo-val">' + fmt(saldoFinal) + '</td><td></td></tr>';
+    }
+
+    tbody.innerHTML = rows || '<tr><td colspan="6" style="text-align:center;color:var(--g400);padding:20px">Sin movimientos en el período</td></tr>';
+  }
+
+  function compBadgeHtml(m) {
+    var cls = m.tipo === 'fac' ? 'comp-fac' : m.tipo === 'rec' ? 'comp-rec' : 'comp-nc';
+    var ic = m.tipo === 'fac' ? '🧾' : m.tipo === 'rec' ? '✅' : '📝';
+    return '<span class="comp-badge ' + cls + '">' + ic + ' ' + m.num + '</span>';
+  }
+
+  // ── VIEW COMP ──
+  function verComp(id) {
+    var m = null;
+    Object.values(MOVIMIENTOS).forEach(function(movs){
+      movs.forEach(function(mv){ if(mv.id === id) m = mv; });
+    });
+    if (!m) return;
+    var cli = CLIENTES.find(function(c){ return c.cod === selCli; });
+    document.getElementById('mo-comp-title').textContent = m.num;
+    var tipo = m.tipo === 'fac' ? 'Factura' : m.tipo === 'rec' ? 'Recibo' : 'Nota de Crédito';
+    document.getElementById('mo-comp-body').innerHTML =
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11px">' +
+      '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Tipo</div><div style="font-weight:600">' + tipo + '</div></div>' +
+      '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Número</div><div style="font-weight:700">' + m.num + '</div></div>' +
+      '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Cliente</div><div style="font-weight:600">' + (cli ? cli.nombre : '—') + '</div></div>' +
+      '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Fecha</div><div>' + m.fecha + '</div></div>' +
+      '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Débito</div><div style="color:var(--red);font-weight:700">' + (m.debito > 0 ? fmt(m.debito) : '—') + '</div></div>' +
+      '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Crédito</div><div style="color:var(--green);font-weight:700">' + (m.credito > 0 ? fmt(m.credito) : '—') + '</div></div>' +
+      '</div>';
+    openModal('mo-comp');
+  }
+
+  function abrirRegistroCobro() {
+    if (!selCli) {
+      toast('Seleccioná un cliente primero', 'err');
+      return;
+    }
+    var cli = CLIENTES.find(function(c){ return c.cod === selCli; });
+    document.getElementById('cobro-cli-lbl').textContent = '💳 Registrar Cobro — ' + cli.nombre;
+    var today = new Date().toISOString().slice(0,10);
+    document.getElementById('cobro-fecha').value = today;
+    document.getElementById('cobro-concepto').value = '';
+    payMethods = [];
+    renderPayMethods();
+    openModal('mo-cobro');
+  }
+
+  // ── PAYMENT METHODS ──
+  var PAY_TIPOS = [
+    { val: 'efectivo', lbl: '💵 Efectivo' },
+    { val: 'transferencia', lbl: '🏦 Transferencia' },
+    { val: 'cheque', lbl: '🧾 Cheque' },
+    { val: 'tarjeta', lbl: '💳 Tarjeta' },
+    { val: 'qr', lbl: '📱 QR / Billetera' },
+  ];
+
+  function addPayMethod() {
+    payCount++;
+    payMethods.push({ id: payCount, tipo: 'efectivo', monto: 0 });
+    renderPayMethods();
+  }
+
+  function removePayMethod(id) {
+    payMethods = payMethods.filter(function(p){ return p.id !== id; });
+    renderPayMethods();
+  }
+
+  function updatePayMethod(id, field, val) {
+    var pm = payMethods.find(function(p){ return p.id === id; });
+    if (pm) pm[field] = field === 'monto' ? (parseFloat(val)||0) : val;
+    updateTotal();
+  }
+
+  function renderPayMethods() {
+    var list = document.getElementById('pay-methods-list');
+    if (!payMethods.length) {
+      list.innerHTML = '<div style="font-size:10px;color:var(--g400);text-align:center;padding:12px">Sin formas de pago agregadas.</div>';
+      updateTotal();
+      return;
+    }
+    list.innerHTML = payMethods.map(function(pm) {
+      var opts = PAY_TIPOS.map(function(t){ return '<option value="' + t.val + '"' + (pm.tipo === t.val ? ' selected' : '') + '>' + t.lbl + '</option>'; }).join('');
+      var extra = pm.tipo === 'cheque' ?
+        '<div style="margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
+        '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">N° Cheque</div><input class="finp" style="font-size:10px;padding:4px 6px" type="text" placeholder="0001234" onchange="updatePayMethod(' + pm.id + ',\'cheque_num\',this.value)" /></div>' +
+        '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Banco</div><input class="finp" style="font-size:10px;padding:4px 6px" type="text" placeholder="Banco Nación" onchange="updatePayMethod(' + pm.id + ',\'banco\',this.value)" /></div>' +
+        '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Vencimiento</div><input class="finp" style="font-size:10px;padding:4px 6px" type="date" onchange="updatePayMethod(' + pm.id + ',\'vto\',this.value)" /></div>' +
+        '<div><div style="font-size:9px;color:var(--g400);margin-bottom:2px">Titular</div><input class="finp" style="font-size:10px;padding:4px 6px" type="text" placeholder="Titular" onchange="updatePayMethod(' + pm.id + ',\'titular\',this.value)" /></div>' +
+        '</div>' : '';
+      return '<div class="pay-method">' +
+        '<div class="pay-method-hdr">' +
+        '<select class="pay-method-type" style="background:none;border:none;font-size:10px;font-weight:600;cursor:pointer;outline:none;font-family:var(--ff)" onchange="updatePayMethod(' + pm.id + ',\'tipo\',this.value);renderPayMethods()">' + opts + '</select>' +
+        '<button class="pay-method-del" onclick="removePayMethod(' + pm.id + ')">✕</button>' +
+        '</div>' +
+        '<div class="pay-method-body">' +
+        '<div style="display:flex;align-items:center;gap:6px">' +
+        '<span style="font-size:10px;color:var(--g400)">Monto</span>' +
+        '<input class="finp" style="flex:1;font-size:12px;font-weight:700;padding:4px 8px" type="number" min="0" step="100" placeholder="0" value="' + (pm.monto || '') + '" oninput="updatePayMethod(' + pm.id + ',\'monto\',this.value)" />' +
+        '</div>' + extra +
+        '</div>' +
+        '</div>';
+    }).join('');
+    updateTotal();
+  }
+
+  function updateTotal() {
+    var total = payMethods.reduce(function(s,p){ return s + (parseFloat(p.monto)||0); }, 0);
+    var el = document.getElementById('cobro-total-disp');
+    if (el) el.textContent = fmt(total);
+  }
+
+  function confirmarCobro() {
+    if (!selCli) return;
+    var cli = CLIENTES.find(function(c){ return c.cod === selCli; });
+    var fecha = document.getElementById('cobro-fecha').value;
+    var concepto = document.getElementById('cobro-concepto').value;
+    var total = payMethods.reduce(function(s,p){ return s + (parseFloat(p.monto)||0); }, 0);
+
+    if (!fecha) { toast('Ingresá la fecha del cobro', 'err'); return; }
+    if (!payMethods.length || total === 0) { toast('Agregá al menos una forma de pago con monto', 'err'); return; }
+
+    // Add receipt to movements
+    var movs = MOVIMIENTOS[selCli];
+    var recNum = 'REC-' + String(movs.filter(function(m){ return m.tipo==='rec'; }).length + 1).padStart(4,'0');
+    movs.push({ id: recNum, fecha: fecha, tipo: 'rec', num: recNum, debito: 0, credito: total });
+
+    toast('Cobro registrado · ' + recNum + ' · ' + fmt(total), 'ok');
+    payMethods = [];
+    renderPayMethods();
+    document.getElementById('cobro-concepto').value = '';
+    closeModal('mo-cobro');
+    showCC(cli);
+    renderClientList();
+  }
+
+  // ── INIT ──
+  renderClientList();
+</script>
+</body>
+</html>
