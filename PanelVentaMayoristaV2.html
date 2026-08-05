@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartFran Cloud POS</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -2337,7 +2338,46 @@
         <button type="button" class="btn-d" onclick="proceedConfirmarPedido()" style="background: var(--red); border-color: var(--red); color: #fff;">Confirmar de todas formas</button>
       </div>
     </div>
+  <!-- MODAL: ADVERTENCIA EXCESO DE SALDO DISPONIBLE -->
+  <div class="mo-overlay" id="mo-warn-credito" onclick="closeMoBg(event,'mo-warn-credito')">
+    <div class="modal" style="width: 440px;">
+      <div class="modal-hdr" style="border-bottom: none; padding-bottom: 0;">
+        <h3 style="color: var(--amber); display: flex; align-items: center; gap: 8px;">
+          ⚠️ Saldo Disponible Excedido
+        </h3>
+        <button class="modal-close" onclick="closeModal('mo-warn-credito')">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 20px 24px;">
+        <div style="font-size: 14px; line-height: 1.5; color: var(--g800); margin-bottom: 14px;">
+          El pedido del cliente <b id="warn-credito-cli">-</b> supera el saldo de crédito disponible.
+        </div>
+        
+        <div style="background: var(--amber-s); border: 1.5px solid rgba(186,117,23,0.25); border-radius: var(--r); padding: 12px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--g600);">Saldo Disponible:</span>
+            <span style="font-weight: 700; color: var(--g800);" id="warn-credito-disp">$0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--g600);">Total del Pedido:</span>
+            <span style="font-weight: 700; color: var(--accent);" id="warn-credito-total">$0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-top: 1px dashed rgba(186,117,23,0.3); padding-top: 6px;">
+            <span style="color: var(--red); font-weight: 600;">Monto Excedido:</span>
+            <span style="font-weight: 800; color: var(--red);" id="warn-credito-exceso">$0</span>
+          </div>
+        </div>
+
+        <div style="font-size: 13px; color: var(--g600);">
+          ¿Deseas continuar y registrar el pedido de todas formas?
+        </div>
+      </div>
+      <div class="modal-footer" style="background: var(--g50); padding: 14px 24px; border-top: 1px solid var(--g100); display: flex; justify-content: flex-end; gap: 12px;">
+        <button type="button" class="btn-sec" onclick="closeModal('mo-warn-credito')">Cancelar y Revisar</button>
+        <button type="button" class="btn-primary" style="background: var(--amber); border-color: var(--amber);" onclick="proceedAfterCreditoCheck()">Confirmar de todas formas</button>
+      </div>
+    </div>
   </div>
+
 
   <div class="toast" id="toast"></div>
   <div class="note-badge">Esquema v1 · GSFC-188</div>
@@ -2401,10 +2441,10 @@
 
     // Simula clientes registrados en la plataforma
     const CLIENTES = [
-      { name: 'Heladería Palermo', cuit: '27-28901234-5', locs: ['Siempreviva 742, Córdoba'], vendedor: 'López, P.', zona: 'Norte', origen: 'propio', pago: 'cc', listaPrecio: 'Lista Mayorista A', canal: 'Mayorista', subcanal: 'Store', saldoCC: 125000 },
-      { name: 'Distribuidora Sol', cuit: '20-31456789-4', locs: ['Av. Colón 500, Córdoba', 'Bv. San Juan 1100, Córdoba'], vendedor: 'García, M.', zona: 'Centro', origen: 'propio', pago: 'contado', listaPrecio: 'Lista Mayorista B', canal: 'Mayorista', subcanal: 'Gastronómico', saldoCC: 0 },
-      { name: 'Kiosco Central', cuit: '30-40123456-7', locs: ['Bv. San Juan 1100, Córdoba', 'Av. Colón 900, Córdoba'], vendedor: 'Fernández, R.', zona: 'Sur', origen: 'propio', pago: 'cc', listaPrecio: 'Lista Mayorista A', canal: 'Minorista', subcanal: 'Express', saldoCC: 45000 },
-      { name: 'Mayorista Norte', cuit: '30-55555555-8', locs: ['Av. Vélez 300, Córdoba'], vendedor: 'García, M.', zona: 'Norte', origen: 'conquer', pago: 'contado', listaPrecio: 'Lista Mayorista C', canal: 'Mayorista', subcanal: 'Store', saldoCC: 235000 }
+      { name: 'Heladería Palermo', cuit: '27-28901234-5', locs: ['Siempreviva 742, Córdoba'], vendedor: 'López, P.', zona: 'Norte', origen: 'propio', pago: 'cc', listaPrecio: 'Lista Mayorista A', canal: 'Mayorista', subcanal: 'Store', saldoCC: 125000, limiteCredito: 150000 },
+      { name: 'Distribuidora Sol', cuit: '20-31456789-4', locs: ['Av. Colón 500, Córdoba', 'Bv. San Juan 1100, Córdoba'], vendedor: 'García, M.', zona: 'Centro', origen: 'propio', pago: 'contado', listaPrecio: 'Lista Mayorista B', canal: 'Mayorista', subcanal: 'Gastronómico', saldoCC: 0, limiteCredito: 300000 },
+      { name: 'Kiosco Central', cuit: '30-40123456-7', locs: ['Bv. San Juan 1100, Córdoba', 'Av. Colón 900, Córdoba'], vendedor: 'Fernández, R.', zona: 'Sur', origen: 'propio', pago: 'cc', listaPrecio: 'Lista Mayorista A', canal: 'Minorista', subcanal: 'Express', saldoCC: 45000, limiteCredito: 50000 },
+      { name: 'Mayorista Norte', cuit: '30-55555555-8', locs: ['Av. Vélez 300, Córdoba'], vendedor: 'García, M.', zona: 'Norte', origen: 'conquer', pago: 'contado', listaPrecio: 'Lista Mayorista C', canal: 'Mayorista', subcanal: 'Store', saldoCC: 235000, limiteCredito: 250000 }
     ];
 
     // Simula pedidos anteriores para mostrar historial
@@ -2902,7 +2942,8 @@
               listaPrecio: clientData.listaPrecio,
               canal: clientData.canal,
               subcanal: clientData.subcanal,
-              saldoCC: clientData.saldoCC
+              saldoCC: clientData.saldoCC,
+              limiteCredito: clientData.limiteCredito || 150000
             };
 
             items = [];
@@ -3008,9 +3049,12 @@
         document.getElementById('m-vendedor').textContent = currentClient.vendedor;
         const extraParts = [currentClient.zona];
         if (currentClient.saldoCC !== undefined && currentClient.cliente) {
+          const limite = currentClient.limiteCredito !== undefined ? currentClient.limiteCredito : 150000;
+          const disp = Math.max(0, limite - currentClient.saldoCC);
           extraParts.push('Saldo CC: $' + currentClient.saldoCC.toLocaleString('es-AR'));
+          extraParts.push('<span style="color: var(--amber); font-weight: 700;">Disponible: $' + disp.toLocaleString('es-AR') + '</span>');
         }
-        document.getElementById('m-extra').textContent = extraParts.join(' · ');
+        document.getElementById('m-extra').innerHTML = extraParts.join(' · ');
         document.getElementById('m-listaprecio').textContent = currentClient.listaPrecio || 'Sin asignar';
 
         // Render recent orders
@@ -3285,6 +3329,7 @@
         currentClient.canal = cli.canal || 'Mayorista';
         currentClient.subcanal = cli.subcanal || 'Store';
         currentClient.saldoCC = cli.saldoCC || 0;
+        currentClient.limiteCredito = cli.limiteCredito || 150000;
 
         // Limpiar selección de artículos al cambiar de cliente
         items = [];
@@ -3723,23 +3768,30 @@
 
     // ── TOTALS ────────────────────────────────────────────────────────────
     function renderTotals() {
-      const totalAmt = items.reduce((s, i) => s + i.q * i.p, 0);
+      const totalAmt = items.reduce((s, i) => s + (i._deleted ? 0 : i.q * i.p), 0);
       const totalKg = items.reduce((s, i) => {
+        if (i._deleted) return s;
         const prod = CATALOGO.find(p => p.n === i.n);
         const factor = (i.isBulto && prod) ? (prod.packSize || 6) : 1;
         return s + i.q * i.kg_u * factor;
       }, 0);
+
+      const limite = currentClient.limiteCredito !== undefined ? currentClient.limiteCredito : 150000;
+      const disp = Math.max(0, limite - (currentClient.saldoCC || 0));
+      const isExceeded = currentClient.cliente && totalAmt > disp;
+
       document.getElementById('totals-group').innerHTML = `
     <div class="total-item"><div class="total-item-val">${totalKg.toFixed(1)} kg</div><div class="total-item-lbl">Peso</div></div>
     <div class="total-item"><div class="total-item-val">$${(totalAmt * 0.21).toLocaleString('es-AR')}</div><div class="total-item-lbl">Impuestos</div></div>
-    <div class="total-item"><div class="total-item-val accent">$${totalAmt.toLocaleString('es-AR')}</div><div class="total-item-lbl">Total</div></div>`;
+    <div class="total-item"><div class="total-item-val accent" style="${isExceeded ? 'color: var(--red) !important;' : ''}">$${totalAmt.toLocaleString('es-AR')}</div><div class="total-item-lbl">Total ${isExceeded ? '<span style="color:var(--red); font-weight:bold;">⚠️ Excede Saldo</span>' : ''}</div></div>`;
 
       // changes summary
-      const changed = items.filter(i => i._orig_q !== null && i.q !== i._orig_q).length;
-      const added = items.filter(i => i._orig_q === null).length;
+      const changed = items.filter(i => !i._deleted && i._orig_q !== null && i.q !== i._orig_q).length;
+      const added = items.filter(i => !i._deleted && i._orig_q === null).length;
       let pills = '';
       if (changed) pills += `<span class="change-pill mod">✎ ${changed} modificado${changed > 1 ? 's' : ''}</span>`;
       if (added) pills += `<span class="change-pill add">+ ${added} agregado${added > 1 ? 's' : ''}</span>`;
+      if (isExceeded) pills += `<span class="change-pill mod" style="background: var(--red-s); color: var(--red); border: 1px solid rgba(226,75,74,0.3);">⚠️ Excede saldo disponible ($${disp.toLocaleString('es-AR')})</span>`;
       document.getElementById('changes-summary').innerHTML = pills || '<span style="color:var(--g300)">Sin cambios</span>';
     }
 
@@ -3768,6 +3820,70 @@
     }
 
     function trySave() {
+      // 1. Check for credit limit / available balance excess
+      const limite = currentClient.limiteCredito !== undefined ? currentClient.limiteCredito : 150000;
+      const saldoCC = currentClient.saldoCC || 0;
+      const saldoDisponible = Math.max(0, limite - saldoCC);
+      const totalAmt = items.reduce((s, i) => s + (i._deleted ? 0 : i.q * i.p), 0);
+
+      if (currentClient.cliente && totalAmt > saldoDisponible) {
+        const exceso = totalAmt - saldoDisponible;
+
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({
+            title: '⚠️ Saldo Disponible Excedido',
+            html: `
+              <div style="text-align: left; font-size: 14px; color: #334155; line-height: 1.6;">
+                <p style="margin-bottom: 12px;">El pedido del cliente <b>${currentClient.cliente}</b> supera el saldo de crédito disponible.</p>
+                <div style="background: #fef6e4; border: 1.5px solid rgba(186,117,23,0.3); border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: #64748b;">Saldo Disponible:</span>
+                    <span style="font-weight: 700; color: #1e293b;">$${saldoDisponible.toLocaleString('es-AR')}</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: #64748b;">Total del Pedido:</span>
+                    <span style="font-weight: 700; color: #6366f1;">$${totalAmt.toLocaleString('es-AR')}</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; border-top: 1px dashed rgba(186,117,23,0.4); padding-top: 6px;">
+                    <span style="color: #e24b4a; font-weight: 600;">Monto Excedido:</span>
+                    <span style="font-weight: 800; color: #e24b4a;">$${exceso.toLocaleString('es-AR')}</span>
+                  </div>
+                </div>
+                <p style="font-size: 13px; color: #64748b; margin: 0;">¿Desea crear el pedido de todas formas o volver para modificar los ítems?</p>
+              </div>
+            `,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#10b981',
+            cancelButtonColor: '#ef4444',
+            confirmButtonText: 'Sí, crear pedido de todas formas',
+            cancelButtonText: 'Cancelar y modificar ítems',
+            reverseButtons: true,
+            customClass: {
+              popup: 'swal2-custom-popup'
+            }
+          }).then((result) => {
+            if (result.isConfirmed) {
+              checkStockAndConfirm();
+            }
+          });
+          return;
+        } else {
+          // Fallback if Swal is not loaded
+          const msg = `⚠️ ATENCIÓN: El pedido supera el saldo disponible del cliente.\n\n` +
+                      `• Cliente: ${currentClient.cliente}\n` +
+                      `• Saldo Disponible: $${saldoDisponible.toLocaleString('es-AR')}\n` +
+                      `• Total del Pedido: $${totalAmt.toLocaleString('es-AR')}\n` +
+                      `• Monto Excedido: $${exceso.toLocaleString('es-AR')}\n\n` +
+                      `¿Desea continuar y crear el pedido de todas formas?`;
+          if (!confirm(msg)) return;
+        }
+      }
+
+      checkStockAndConfirm();
+    }
+
+    function checkStockAndConfirm() {
       // Check for stock breaks
       var stockBreaks = items.filter(function(it) { return !it.stock && !it._deleted; });
       if (stockBreaks.length > 0) {
@@ -3977,7 +4093,8 @@
         listaPrecio: '',
         canal: '',
         subcanal: '',
-        saldoCC: 0
+        saldoCC: 0,
+        limiteCredito: 0
       };
       
       // 2. Reset items
