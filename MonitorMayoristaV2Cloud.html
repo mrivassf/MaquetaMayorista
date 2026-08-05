@@ -2545,11 +2545,89 @@
       localStorage.setItem('HRS', JSON.stringify(HRS));
     }
 
+    // Sync from HR_REPARTOS to HRS on page load
+    try {
+      var hrRepartos = localStorage.getItem('HR_REPARTOS') ? JSON.parse(localStorage.getItem('HR_REPARTOS')) : [];
+      var hrPeds = localStorage.getItem('HR_PEDS') ? JSON.parse(localStorage.getItem('HR_PEDS')) : [];
+      var VEHS_MAP_REV = {
+        v1: { pat: 'ABC 123', veh: 'Ford Transit', cap: 1200 },
+        v2: { pat: 'XYZ 456', veh: 'Renault Kangoo', cap: 800 },
+        v3: { pat: 'DEF 789', veh: 'Mercedes Vito', cap: 1500 }
+      };
+      var hrsChanged = false;
+
+      hrRepartos.forEach(function(r) {
+        var mappedPeds = [];
+        if (r.peds) {
+          r.peds.forEach(function(pe) {
+            var hrP = hrPeds.find(function(hp) { return hp.id === pe.id; });
+            if (hrP) {
+              var pKey = Object.keys(PEDS).find(function(k) { return PEDS[k].num === hrP.num; });
+              if (pKey) {
+                mappedPeds.push(pKey);
+              }
+            }
+          });
+        }
+
+        var matchedHRSKey = Object.keys(HRS).find(function(k) {
+          return HRS[k].label === r.num;
+        });
+
+        if (matchedHRSKey) {
+          var h = HRS[matchedHRSKey];
+          var newEstado = r.estado === 'borrador' ? 'armado' : r.estado;
+          if (h.estado !== newEstado || JSON.stringify(h.peds) !== JSON.stringify(mappedPeds) || h.fecha_reparto !== r.fecha || h.hora !== r.hora) {
+            h.estado = newEstado;
+            h.peds = mappedPeds;
+            h.fecha_reparto = r.fecha;
+            h.hora = r.hora || '09:00';
+            hrsChanged = true;
+          }
+        } else {
+          var newId = r.id;
+          var vInfo = VEHS_MAP_REV[r.vehId] || { pat: 'ABC 123', veh: 'Ford Transit', cap: 1200 };
+          HRS[newId] = {
+            id: newId,
+            label: r.num,
+            pat: vInfo.pat,
+            veh: vInfo.veh,
+            cap: vInfo.cap,
+            fecha: 'Hoy',
+            fecha_reparto: r.fecha,
+            hora: r.hora || '09:00',
+            peds: mappedPeds,
+            estado: r.estado === 'borrador' ? 'armado' : r.estado
+          };
+          hrsChanged = true;
+        }
+      });
+
+      Object.keys(HRS).forEach(function(k) {
+        var existsInRepartos = hrRepartos.some(function(r) { return r.num === HRS[k].label; });
+        if (!existsInRepartos) {
+          delete HRS[k];
+          hrsChanged = true;
+        }
+      });
+
+      if (hrsChanged) {
+        localStorage.setItem('HRS', JSON.stringify(HRS));
+      }
+    } catch(e) {
+      console.error("Error syncing HR_REPARTOS to HRS:", e);
+    }
+
     // Sync with HojaRuta.html (HR_PEDS and HR_REPARTOS)
     if (localStorage.getItem('HR_PEDS')) {
       try {
         var hrPeds = JSON.parse(localStorage.getItem('HR_PEDS'));
         var hrRepartos = localStorage.getItem('HR_REPARTOS') ? JSON.parse(localStorage.getItem('HR_REPARTOS')) : [];
+        var VEHS_MAP_REV = {
+          v1: { pat: 'ABC 123', veh: 'Ford Transit', cap: 1200 },
+          v2: { pat: 'XYZ 456', veh: 'Renault Kangoo', cap: 800 },
+          v3: { pat: 'DEF 789', veh: 'Mercedes Vito', cap: 1500 }
+        };
         // Migración automática de REP- a HR-
         var repMigrated = false;
         hrRepartos.forEach(function(r) {
@@ -2584,6 +2662,20 @@
                   PEDS[k].st = 'rep';
                 }
               }
+
+              // Sincronizar la propiedad .hr del pedido al iniciar
+              var oldHr = PEDS[k].hr ? JSON.stringify(PEDS[k].hr) : null;
+              var newHr = null;
+              if (relRep) {
+                var vInfo = VEHS_MAP_REV[relRep.vehId] || { pat: 'ABC 123', veh: 'Ford Transit' };
+                newHr = { pat: vInfo.pat, veh: vInfo.veh, fecha: 'Hoy' };
+              }
+              var newHrStr = newHr ? JSON.stringify(newHr) : null;
+              if (newHrStr !== oldHr) {
+                PEDS[k].hr = newHr;
+                updatedAny = true;
+              }
+
               if (PEDS[k].st !== oldSt || PEDS[k].nota_credito !== oldNC || PEDS[k].rendicion_tipo !== oldRend) {
                 updatedAny = true;
               }
@@ -3740,6 +3832,7 @@
         };
 
         // 1. Sync order statuses and facts from Monitor (PEDS) to HojaRuta (HR_PEDS)
+        // AND add any new orders that don't exist in hrPeds yet.
         Object.keys(PEDS).forEach(function(k) {
           var p = PEDS[k];
           var hrP = hrPeds.find(function(hp) { return hp.num === p.num; });
@@ -3750,6 +3843,40 @@
               hrP.factura = p.factura;
               changed = true;
             }
+          } else {
+            // Find max ID in hrPeds to assign a new one
+            var maxIdNum = 0;
+            hrPeds.forEach(function(hp) {
+              var numId = parseInt(hp.id.substring(1));
+              if (!isNaN(numId) && numId > maxIdNum) maxIdNum = numId;
+            });
+            var newHrPedId = 'P' + String(maxIdNum + 1).padStart(3, '0');
+            
+            var tot = 0;
+            var kg = 0;
+            if (p.items) {
+              p.items.forEach(function(it) {
+                tot += (it.p || 0) * (it.q || 0);
+                kg += (it.kg || 0) * (it.q || 0);
+              });
+            }
+            
+            hrP = {
+              id: newHrPedId,
+              num: p.num,
+              cli: p.cli,
+              loc: p.loc,
+              zona: p.zona,
+              factura: p.factura,
+              tot: tot,
+              kg: kg,
+              items: p.items ? JSON.parse(JSON.stringify(p.items)) : [],
+              reintentos: [],
+              nota_credito: p.nota_credito,
+              st: p.st
+            };
+            hrPeds.push(hrP);
+            changed = true;
           }
         });
 
@@ -3758,10 +3885,9 @@
         // We only do this for roadmaps that are still in 'borrador' (En armado) state.
         hrRepartos.forEach(function(r) {
           if (r.estado === 'borrador') {
-            // Find corresponding roadmap in HRS
+            // Find corresponding roadmap in HRS by label/num
             var relHR = Object.values(HRS).find(function(h) {
-              var vId = VEHS_MAP[h.pat] || 'v1';
-              return vId === r.vehId && (h.hora || '09:00') === r.hora;
+              return h.label === r.num;
             });
             if (relHR) {
               var newPeds = [];
@@ -3791,13 +3917,13 @@
 
         // 3. For any roadmaps in HRS that don't exist in hrRepartos, create them!
         Object.values(HRS).forEach(function(h) {
-          var vId = VEHS_MAP[h.pat] || 'v1';
           var relRep = hrRepartos.find(function(r) {
-            return r.vehId === vId && r.hora === (h.hora || '09:00');
+            return r.num === h.label;
           });
           if (!relRep) {
+            var vId = VEHS_MAP[h.pat] || 'v1';
             var newRepId = 'R' + (hrRepartos.length + 5);
-            var newRepNum = 'HR-' + String(hrRepartos.length + 1).padStart(4, '0');
+            var newRepNum = h.label;
             var newPeds = [];
             h.peds.forEach(function(pid) {
               var p = PEDS[pid];
@@ -3816,7 +3942,7 @@
               fecha: h.fecha_reparto || h.fecha || '2026-06-25',
               estado: h.estado === 'armado' ? 'borrador' : h.estado,
               peds: newPeds,
-              nota: '',
+              nota: h.nota || '',
               rendicion: {},
               cobros: {}
             };

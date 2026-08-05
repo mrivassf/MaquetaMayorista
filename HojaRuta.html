@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>SmartCloud POS · GSFC-478/560 · Repartos</title>
+  <title>SmartCloud POS Hoja de ruta</title>
   <style>
     * {
       box-sizing: border-box;
@@ -499,7 +499,7 @@
       border-bottom: none
     }
 
-    /* LISTADO REPARTOS - TABLA */
+    /* LISTADO HOJAS DE RUTA - TABLA */
     .rep-list {
       flex: 1;
       overflow-y: auto;
@@ -1692,6 +1692,7 @@
       background: var(--g200);
       border-radius: 4px
     }
+
     .cal-day-cell {
       aspect-ratio: 1;
       display: flex;
@@ -1704,29 +1705,36 @@
       border-radius: 4px;
       transition: background-color .15s;
     }
+
     .cal-day-cell:hover {
       background: var(--g100);
     }
+
     .cal-day-cell.other-month {
       color: var(--g300);
     }
+
     .cal-day-cell.selected {
       background: var(--acc) !important;
       color: #fff !important;
       border-radius: 4px;
     }
+
     .cal-day-cell.in-range {
       background: var(--acc-s) !important;
       color: var(--acc) !important;
       border-radius: 0;
     }
+
     .cal-day-cell.today {
       border: 1.5px solid var(--acc);
     }
+
     .cal-nav-btn:hover {
       background: var(--g100) !important;
       border-radius: 4px;
     }
+
     .action-menu-item {
       padding: 8px 12px;
       font-size: 12.5px;
@@ -1740,10 +1748,12 @@
       border-bottom: 1px solid var(--g100);
       transition: background 0.1s, color 0.1s;
     }
+
     .action-menu-item:hover {
       background: var(--g50);
       color: var(--acc);
     }
+
     .action-menu-item:last-child {
       border-bottom: none;
     }
@@ -1782,8 +1792,8 @@
       <div class="page on" id="pg-listado">
         <div class="page-hdr">
           <span style="font-size:18px">🚚</span>
-          <h2>Repartos</h2>
-          <button class="btn btn-teal btn-sm" onclick="abrirNuevo()">+ Nuevo Reparto</button>
+          <h2>Hojas de ruta</h2>
+          <button class="btn btn-teal btn-sm" onclick="abrirNuevo()">+ Nueva Hoja de ruta</button>
         </div>
         <div class="veh-bar" id="veh-bar"></div>
         <div class="tb-filt">
@@ -1798,16 +1808,19 @@
             </div>
           </div>
           <div style="position:relative">
-            <button class="filt-btn act" id="fb-e" onclick="togFD('fd-e','fb-e')">📋 Armado/Reparto ▾</button>
+            <button class="filt-btn act" id="fb-e" onclick="togFD('fd-e','fb-e')">📋 En armado/En Curso ▾</button>
             <div class="fdd" id="fd-e" style="min-width:160px;">
               <div class="fdd-lbl">Estado</div>
-              <div class="fdd-item sel" onclick="toggleStateFilt('borrador', this, event)" style="display:flex; align-items:center; gap:8px;">
+              <div class="fdd-item sel" onclick="toggleStateFilt('borrador', this, event)"
+                style="display:flex; align-items:center; gap:8px;">
                 <input type="checkbox" checked style="pointer-events:none; margin:0;"> En armado
               </div>
-              <div class="fdd-item sel" onclick="toggleStateFilt('en_curso', this, event)" style="display:flex; align-items:center; gap:8px;">
+              <div class="fdd-item sel" onclick="toggleStateFilt('en_curso', this, event)"
+                style="display:flex; align-items:center; gap:8px;">
                 <input type="checkbox" checked style="pointer-events:none; margin:0;"> En Curso
               </div>
-              <div class="fdd-item" onclick="toggleStateFilt('cerrado', this, event)" style="display:flex; align-items:center; gap:8px;">
+              <div class="fdd-item" onclick="toggleStateFilt('cerrado', this, event)"
+                style="display:flex; align-items:center; gap:8px;">
                 <input type="checkbox" style="pointer-events:none; margin:0;"> Cerrado
               </div>
             </div>
@@ -1818,31 +1831,41 @@
 
           <!-- Unified Date Range Filter Widget (same style as Monitor) -->
           <div style="position: relative; display: inline-block;">
-            <button id="fecha-filter-btn" class="filt-btn" onclick="togFD('fecha-filter-dropdown', 'fecha-filter-btn'); event.stopPropagation();"
+            <button id="fecha-filter-btn" class="filt-btn"
+              onclick="togFD('fecha-filter-dropdown', 'fecha-filter-btn'); event.stopPropagation();"
               style="padding: 4px 8px; border: 1.5px solid var(--g200); border-radius: var(--r); font-family: var(--ff); font-size: 11px; font-weight: 600; color: var(--g600); background: #fff; outline: none; cursor: pointer; height: 24px; display: inline-flex; align-items: center; gap: 4px; transition: border-color .15s, background-color .15s;">
               📅 Fecha ▾
             </button>
-            <div id="fecha-filter-dropdown" class="fdd" style="min-width: 250px; padding: 12px; gap: 8px; position: absolute; left: 0; top: 100%; z-index: 100;">
+            <div id="fecha-filter-dropdown" class="fdd"
+              style="min-width: 250px; padding: 12px; gap: 8px; position: absolute; left: 0; top: 100%; z-index: 100;">
               <div class="fdd-lbl" style="margin-bottom:6px;">Filtrar por Fecha</div>
-              
+
               <div class="calendar-widget" style="width: 100%;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px;">
-                  <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1, event)" style="background: none; border: none; font-size: 14px; cursor: pointer; color: var(--g600); font-weight: bold; padding: 4px 8px;">&lt;</button>
+                <div
+                  style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px;">
+                  <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1, event)"
+                    style="background: none; border: none; font-size: 14px; cursor: pointer; color: var(--g600); font-weight: bold; padding: 4px 8px;">&lt;</button>
                   <span class="cal-month-title" style="font-size: 12.5px; font-weight: 700; color: var(--g800);"></span>
-                  <button type="button" class="cal-nav-btn" onclick="changeCalMonth(1, event)" style="background: none; border: none; font-size: 14px; cursor: pointer; color: var(--g600); font-weight: bold; padding: 4px 8px;">&gt;</button>
+                  <button type="button" class="cal-nav-btn" onclick="changeCalMonth(1, event)"
+                    style="background: none; border: none; font-size: 14px; cursor: pointer; color: var(--g600); font-weight: bold; padding: 4px 8px;">&gt;</button>
                 </div>
-                
-                <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 9px; font-weight: 700; color: var(--g400); margin-bottom: 4px; font-family: var(--ff);">
+
+                <div
+                  style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 9px; font-weight: 700; color: var(--g400); margin-bottom: 4px; font-family: var(--ff);">
                   <span>DO</span><span>LU</span><span>MA</span><span>MI</span><span>JU</span><span>VI</span><span>SA</span>
                 </div>
-                
-                <div class="cal-days-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;"></div>
-                
-                <div style="margin-top: 10px; font-size: 10px; color: var(--g500); text-align: center;" class="cal-range-text">Sin fecha seleccionada</div>
-                
+
+                <div class="cal-days-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;">
+                </div>
+
+                <div style="margin-top: 10px; font-size: 10px; color: var(--g500); text-align: center;"
+                  class="cal-range-text">Sin fecha seleccionada</div>
+
                 <div style="display: flex; justify-content: space-between; margin-top: 10px; gap: 6px;">
-                  <button type="button" class="btn btn-sec btn-sm" onclick="clearCalRange(event)" style="font-size: 10px; padding: 4px 8px; flex: 1; justify-content: center;">Limpiar</button>
-                  <button type="button" class="btn btn-teal btn-sm" onclick="applyCalRange(event)" style="font-size: 10px; padding: 4px 8px; flex: 1; justify-content: center;">Aplicar</button>
+                  <button type="button" class="btn btn-sec btn-sm" onclick="clearCalRange(event)"
+                    style="font-size: 10px; padding: 4px 8px; flex: 1; justify-content: center;">Limpiar</button>
+                  <button type="button" class="btn btn-teal btn-sm" onclick="applyCalRange(event)"
+                    style="font-size: 10px; padding: 4px 8px; flex: 1; justify-content: center;">Aplicar</button>
                 </div>
               </div>
             </div>
@@ -1855,10 +1878,11 @@
       <div class="page" id="pg-armado">
         <div class="page-hdr">
           <button class="back-btn" onclick="goPage('listado')">← Volver</button>
-          <h2 id="arm-title">Reparto</h2>
+          <h2 id="arm-title">Hoja de ruta</h2>
           <span id="arm-badge"></span>
           <button class="btn btn-sm btn-sec" onclick="abrirConsolidado(null, event)">📦 Ver Consolidado</button>
-          <button class="btn btn-sm btn-sec" onclick="abrirImprimir()" style="margin-left: 8px;">🖨 Hoja de Ruta</button>
+          <button class="btn btn-sm btn-sec" onclick="abrirImprimir()" style="margin-left: 8px;">🖨 Hoja de
+            Ruta</button>
         </div>
         <div class="arm-wrap">
           <div class="arm-left" style="display:none;">
@@ -1910,9 +1934,10 @@
             <div class="arm-asi-list" id="arm-asi"></div>
             <div class="arm-r-foot">
               <textarea class="nota-rep" id="nota-rep" rows="2" placeholder="Nota para el repartidor…"></textarea>
-              <button class="btn btn-sec" style="width:100%" onclick="guardarBorrador()">💾 Guardar borrador</button>
-              <button class="btn btn-suc" style="width:100%" id="btn-sal" onclick="abrirConfSalida()" disabled>🚚
-                Confirmar salida</button>
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn btn-sec" onclick="guardarBorrador()">💾 Guardar borrador</button>
+                <button class="btn btn-suc" id="btn-sal" onclick="abrirConfSalida()" disabled>🚚 Confirmar salida</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1922,19 +1947,20 @@
       <div class="page" id="pg-rend">
         <div class="page-hdr">
           <button class="back-btn" onclick="goPage('listado')">← Volver</button>
-          <h2 id="rend-title">Rendir Reparto</h2>
+          <h2 id="rend-title">Rendir Hoja de ruta</h2>
           <div
             style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--g600); margin-left:auto; margin-right:12px;">
             <span>Ordenar por:</span>
             <select id="rend-sort" onchange="setRendSort(this.value)"
               style="padding:5px 9px; border:1.5px solid var(--g200); border-radius:var(--r); font-size:12px; font-family:var(--ff); outline:none; background:#fff; cursor:pointer; color:var(--g800); font-weight:600;">
-              <option value="default">Orden de reparto</option>
+              <option value="default">Orden de Reparto</option>
               <option value="cliente">Cliente</option>
               <option value="locacion">Locación</option>
             </select>
           </div>
           <button class="btn btn-sm btn-sec" onclick="abrirConsolidado(null, event)">📦 Ver Consolidado</button>
-          <button class="btn btn-sm btn-sec" onclick="abrirImprimir()" style="margin-left: 8px;">🖨 Hoja de Ruta</button>
+          <button class="btn btn-sm btn-sec" onclick="abrirImprimir()" style="margin-left: 8px;">🖨 Hoja de
+            Ruta</button>
         </div>
         <div class="rend-prog">
           <span id="prog-txt">0 de 0 pedidos rendidos</span>
@@ -1962,10 +1988,12 @@
         <h3>Consolidado de Carga</h3><button class="mhdr-x" onclick="closeModal('mo-consolidado')">✕</button>
       </div>
       <div class="mbody">
-        <div id="consolidado-info" style="margin-bottom:15px; background:var(--g50); padding:12px; border:1px solid var(--g200); border-radius:var(--r); display:flex; flex-direction:column; gap:6px;">
+        <div id="consolidado-info"
+          style="margin-bottom:15px; background:var(--g50); padding:12px; border:1px solid var(--g200); border-radius:var(--r); display:flex; flex-direction:column; gap:6px;">
           <!-- Informacion de Camion y Carga -->
         </div>
-        <div id="consolidado-tabla-wrap" style="max-height:400px; overflow-y:auto; border:1px solid var(--g200); border-radius:var(--r);">
+        <div id="consolidado-tabla-wrap"
+          style="max-height:400px; overflow-y:auto; border:1px solid var(--g200); border-radius:var(--r);">
           <!-- Tabla de articulos consolidados -->
         </div>
       </div>
@@ -1976,15 +2004,15 @@
     </div>
   </div>
 
-  <!-- Modal Nuevo Reparto -->
+  <!-- Modal Nuevo Hoja de ruta -->
   <div class="overlay" id="mo-nuevo" onclick="if(event.target===this)closeModal('mo-nuevo')">
-    <div class="modal" style="width:400px">
+    <div class="modal" style="width:460px">
       <div class="mhdr"><span>🚚</span>
-        <h3>Nuevo Reparto</h3><button class="mhdr-x" onclick="closeModal('mo-nuevo')">✕</button>
+        <h3>Nueva Hoja de ruta</h3><button class="mhdr-x" onclick="closeModal('mo-nuevo')">✕</button>
       </div>
       <div class="mbody">
         <div class="ibox">El reparto se crea En armado. Asignás pedidos, definís el orden y confirmás la salida.</div>
-        <div class="frow"><span class="flbl">Vehículo</span>
+        <div class="frow"><span class="flbl" style="width: 170px;">Vehículo</span>
           <div class="fctl fsel-wrap">
             <select class="finp" id="sel-veh" style="appearance:none">
               <option value="">Seleccionar vehículo…</option>
@@ -1994,15 +2022,18 @@
             </select>
           </div>
         </div>
-        <div class="frow"><span class="flbl">Horario salida</span>
+        <div class="frow"><span class="flbl" style="width: 170px;">Fecha de salida</span>
+          <div class="fctl"><input type="date" class="finp" id="inp-fecha" value="2026-06-09"></div>
+        </div>
+        <div class="frow"><span class="flbl" style="width: 170px;">Hora estimada de salida</span>
           <div class="fctl"><input type="time" class="finp" id="inp-hora" value="09:00"></div>
         </div>
-        <div class="frow"><span class="flbl">Fecha</span>
-          <div class="fctl"><input type="date" class="finp" id="inp-fecha" value="2026-06-09"></div>
+        <div class="frow" style="align-items: flex-start;"><span class="flbl" style="width: 170px; margin-top: 6px;">Observación para el repartidor</span>
+          <div class="fctl"><textarea class="finp" id="inp-nota" rows="2" placeholder="Nota o instrucción para el repartidor…" style="resize: vertical; font-family: var(--ff);"></textarea></div>
         </div>
       </div>
       <div class="mfoot"><button class="btn btn-sec" onclick="closeModal('mo-nuevo')">Cancelar</button><button
-          class="btn btn-teal" onclick="crearReparto()">Crear Reparto</button></div>
+          class="btn btn-teal" onclick="crearReparto()">Crear Hoja de ruta</button></div>
     </div>
   </div>
 
@@ -2092,16 +2123,36 @@
   </div>
 
   <div id="toast"></div>
-  <div class="epic-tag">GSFC-478/560 · Repartos (Hoja de Ruta)</div>
+  <div class="epic-tag"> Hoja de Ruta</div>
 
   <script>
-    var fmt = function (n) { return '$' + n.toLocaleString('es-AR'); };
-    var _tt; function toast(m, t) { var el = document.getElementById('toast'); el.textContent = m; el.className = 'on' + (t ? ' ' + t : ''); clearTimeout(_tt); _tt = setTimeout(function () { el.className = ''; }, 2600); }
-    function openModal(id) { document.getElementById(id).classList.add('on'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('on'); }
+    var fmt = function (n) {
+      return '$' + n.toLocaleString('es-AR');
+    };
+    var _tt;
+
+    function toast(m, t) {
+      var el = document.getElementById('toast');
+      el.textContent = m;
+      el.className = 'on' + (t ? ' ' + t : '');
+      clearTimeout(_tt);
+      _tt = setTimeout(function () {
+        el.className = '';
+      }, 2600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('on');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('on');
+    }
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.filt-btn') && !e.target.closest('.fdd')) {
-        document.querySelectorAll('.fdd.on').forEach(function (d) { d.classList.remove('on'); });
+        document.querySelectorAll('.fdd.on').forEach(function (d) {
+          d.classList.remove('on');
+        });
         var fbE = document.getElementById('fb-e');
         if (fbE) {
           var isStActive = listFilts.e.borrador || listFilts.e.en_curso || listFilts.e.cerrado;
@@ -2115,30 +2166,231 @@
         }
       }
     });
-
-    var VEHS = { v1: { pat: 'ABC 123', veh: 'Ford Transit', cap: 1200 }, v2: { pat: 'XYZ 456', veh: 'Renault Kangoo', cap: 800 }, v3: { pat: 'DEF 789', veh: 'Mercedes Vito', cap: 1500 } };
-    var PEDS = [
-      { id: 'P036', num: '#0036', cli: 'Distribuidora El Sol', loc: 'Av. Colón 500', zona: 'Centro', factura: 'FAC-019', tot: 33600, kg: 6.6, items: [{ n: 'Almendrado x8', q: 2, u: 'bulto', kg: 1.2, p: 7200 }, { n: 'Bombón Escocés x8', q: 3, u: 'bulto', kg: 0.9, p: 6400 }], reintentos: [], nota_credito: null },
-      { id: 'P037', num: '#0037', cli: 'Heladería Palermo', loc: 'Siempreviva 742', zona: 'Norte', factura: 'FAC-020', tot: 29200, kg: 7.2, items: [{ n: 'Torta Helada 1/4', q: 4, u: 'unidad', kg: 0.9, p: 4800 }, { n: 'Palito Frutilla x24', q: 2, u: 'bulto', kg: 2.4, p: 5000 }], reintentos: [], nota_credito: null },
-      { id: 'P038', num: '#0038', cli: 'Kiosco Central', loc: 'Bv. San Juan 1100', zona: 'Sur', factura: 'FAC-021', tot: 33600, kg: 16.5, items: [{ n: 'Palito Frutilla x24', q: 5, u: 'bulto', kg: 2.4, p: 4800 }, { n: 'Vasito Chocolate x12', q: 3, u: 'bulto', kg: 1.5, p: 3200 }], reintentos: [], nota_credito: null },
-      { id: 'P039', num: '#0039', cli: 'Mayorista Norte', loc: 'Ruta 9 Km 12', zona: 'Norte', factura: 'FAC-022', tot: 44400, kg: 7.2, items: [{ n: 'Torta Helada 1/2', q: 2, u: 'unidad', kg: 1.8, p: 11400 }, { n: 'Almendrado x8', q: 3, u: 'bulto', kg: 1.2, p: 7200 }], reintentos: [], nota_credito: null },
-      { id: 'P040', num: '#0040', cli: 'Distribuidora El Sol', loc: 'Bv. San Juan 1100', zona: 'Sur', factura: 'FAC-023', tot: 16800, kg: 4.4, items: [{ n: 'Pizza Frizio Muzzarella x12', q: 4, u: 'bulto', kg: 1.1, p: 4200 }], reintentos: [], nota_credito: null },
+    var VEHS = {
+      v1: {
+        pat: 'ABC 123',
+        veh: 'Ford Transit',
+        cap: 1200
+      },
+      v2: {
+        pat: 'XYZ 456',
+        veh: 'Renault Kangoo',
+        cap: 800
+      },
+      v3: {
+        pat: 'DEF 789',
+        veh: 'Mercedes Vito',
+        cap: 1500
+      }
+    };
+    var PEDS = [{
+      id: 'P036',
+      num: '#0036',
+      cli: 'Distribuidora El Sol',
+      loc: 'Av. Colón 500',
+      zona: 'Centro',
+      factura: 'FAC-019',
+      tot: 33600,
+      kg: 6.6,
+      items: [{
+        n: 'Almendrado x8',
+        q: 2,
+        u: 'bulto',
+        kg: 1.2,
+        p: 7200
+      }, {
+        n: 'Bombón Escocés x8',
+        q: 3,
+        u: 'bulto',
+        kg: 0.9,
+        p: 6400
+      }],
+      reintentos: [],
+      nota_credito: null
+    },
+    {
+      id: 'P037',
+      num: '#0037',
+      cli: 'Heladería Palermo',
+      loc: 'Siempreviva 742',
+      zona: 'Norte',
+      factura: 'FAC-020',
+      tot: 29200,
+      kg: 7.2,
+      items: [{
+        n: 'Torta Helada 1/4',
+        q: 4,
+        u: 'unidad',
+        kg: 0.9,
+        p: 4800
+      }, {
+        n: 'Palito Frutilla x24',
+        q: 2,
+        u: 'bulto',
+        kg: 2.4,
+        p: 5000
+      }],
+      reintentos: [],
+      nota_credito: null
+    },
+    {
+      id: 'P038',
+      num: '#0038',
+      cli: 'Kiosco Central',
+      loc: 'Bv. San Juan 1100',
+      zona: 'Sur',
+      factura: 'FAC-021',
+      tot: 33600,
+      kg: 16.5,
+      items: [{
+        n: 'Palito Frutilla x24',
+        q: 5,
+        u: 'bulto',
+        kg: 2.4,
+        p: 4800
+      }, {
+        n: 'Vasito Chocolate x12',
+        q: 3,
+        u: 'bulto',
+        kg: 1.5,
+        p: 3200
+      }],
+      reintentos: [],
+      nota_credito: null
+    },
+    {
+      id: 'P039',
+      num: '#0039',
+      cli: 'Mayorista Norte',
+      loc: 'Ruta 9 Km 12',
+      zona: 'Norte',
+      factura: 'FAC-022',
+      tot: 44400,
+      kg: 7.2,
+      items: [{
+        n: 'Torta Helada 1/2',
+        q: 2,
+        u: 'unidad',
+        kg: 1.8,
+        p: 11400
+      }, {
+        n: 'Almendrado x8',
+        q: 3,
+        u: 'bulto',
+        kg: 1.2,
+        p: 7200
+      }],
+      reintentos: [],
+      nota_credito: null
+    },
+    {
+      id: 'P040',
+      num: '#0040',
+      cli: 'Distribuidora El Sol',
+      loc: 'Bv. San Juan 1100',
+      zona: 'Sur',
+      factura: 'FAC-023',
+      tot: 16800,
+      kg: 4.4,
+      items: [{
+        n: 'Pizza Frizio Muzzarella x12',
+        q: 4,
+        u: 'bulto',
+        kg: 1.1,
+        p: 4200
+      }],
+      reintentos: [],
+      nota_credito: null
+    },
     ];
-    var REPARTOS = [
-      { id: 'R1', num: 'HR-0001', vehId: 'v1', hora: '09:00', fecha: '2026-06-09', estado: 'en_curso', peds: [{ id: 'P037', orden: 1 }, { id: 'P038', orden: 2 }], nota: 'Llevar cámara térmica', rendicion: { P037: null, P038: null }, cobros: {} },
-      { id: 'R2', num: 'HR-0002', vehId: 'v2', hora: '10:00', fecha: '2026-06-09', estado: 'borrador', peds: [{ id: 'P040', orden: 1 }], nota: '', rendicion: {}, cobros: {} },
-      { id: 'R3', num: 'HR-0003', vehId: 'v1', hora: '14:00', fecha: '2026-06-09', estado: 'borrador', peds: [], nota: '', rendicion: {}, cobros: {} },
-      { id: 'R4', num: 'HR-0004', vehId: 'v3', hora: '08:30', fecha: '2026-06-08', estado: 'cerrado', peds: [{ id: 'P036', orden: 1 }], nota: '', rendicion: { P036: 'total' }, cobros: { P036: { monto: 33600, medio: 'Efectivo' } } },
+    var REPARTOS = [{
+      id: 'R1',
+      num: 'HR-0001',
+      vehId: 'v1',
+      hora: '09:00',
+      fecha: '2026-06-09',
+      estado: 'en_curso',
+      peds: [{
+        id: 'P037',
+        orden: 1
+      }, {
+        id: 'P038',
+        orden: 2
+      }],
+      nota: 'Llevar cámara térmica',
+      rendicion: {
+        P037: null,
+        P038: null
+      },
+      cobros: {}
+    },
+    {
+      id: 'R2',
+      num: 'HR-0002',
+      vehId: 'v2',
+      hora: '10:00',
+      fecha: '2026-06-09',
+      estado: 'borrador',
+      peds: [{
+        id: 'P040',
+        orden: 1
+      }],
+      nota: '',
+      rendicion: {},
+      cobros: {}
+    },
+    {
+      id: 'R3',
+      num: 'HR-0003',
+      vehId: 'v1',
+      hora: '14:00',
+      fecha: '2026-06-09',
+      estado: 'borrador',
+      peds: [],
+      nota: '',
+      rendicion: {},
+      cobros: {}
+    },
+    {
+      id: 'R4',
+      num: 'HR-0004',
+      vehId: 'v3',
+      hora: '08:30',
+      fecha: '2026-06-08',
+      estado: 'cerrado',
+      peds: [{
+        id: 'P036',
+        orden: 1
+      }],
+      nota: '',
+      rendicion: {
+        P036: 'total'
+      },
+      cobros: {
+        P036: {
+          monto: 33600,
+          medio: 'Efectivo'
+        }
+      }
+    },
     ];
     var RCTR = 5;
     var actId = null;
-    var listFilts = { v: '', e: { borrador: true, en_curso: true, cerrado: false } };
-
+    var listFilts = {
+      v: '',
+      e: {
+        borrador: true,
+        en_curso: true,
+        cerrado: false
+      }
+    };
     // Carga de LocalStorage
     if (localStorage.getItem('HR_PEDS')) {
       try {
         PEDS = JSON.parse(localStorage.getItem('HR_PEDS'));
-        PEDS.forEach(function (p) { p.reintentos = []; });
+        PEDS.forEach(function (p) {
+          p.reintentos = [];
+        });
       } catch (e) { }
     } else {
       localStorage.setItem('HR_PEDS', JSON.stringify(PEDS));
@@ -2168,50 +2420,66 @@
       localStorage.setItem('HR_REPARTOS', JSON.stringify(REPARTOS));
     }
     persistData();
-
     // ── VEH BAR ──
     function renderVehBar() {
       var bar = document.getElementById('veh-bar');
       bar.innerHTML = '<span style="font-size:9px;color:var(--g600);white-space:nowrap">Vehículos:</span>';
       Object.entries(VEHS).forEach(function (e) {
-        var vId = e[0], v = e[1];
-        var activos = REPARTOS.filter(function (r) { return r.vehId === vId && (r.estado === 'borrador' || r.estado === 'en_curso') && r.fecha === '2026-06-09'; });
-        var kg = activos.reduce(function (s, r) { return s + r.peds.reduce(function (ss, pe) { var p = PEDS.find(function (x) { return x.id === pe.id; }); return ss + (p ? p.kg : 0); }, 0); }, 0);
+        var vId = e[0],
+          v = e[1];
+        var activos = REPARTOS.filter(function (r) {
+          return r.vehId === vId && (r.estado === 'borrador' || r.estado === 'en_curso') && r.fecha === '2026-06-09';
+        });
+        var kg = activos.reduce(function (s, r) {
+          return s + r.peds.reduce(function (ss, pe) {
+            var p = PEDS.find(function (x) {
+              return x.id === pe.id;
+            });
+            return ss + (p ? p.kg : 0);
+          }, 0);
+        }, 0);
         var pct = v.cap ? Math.round(kg / v.cap * 100) : 0;
-        var enRuta = activos.some(function (r) { return r.estado === 'en_curso'; });
+        var enRuta = activos.some(function (r) {
+          return r.estado === 'en_curso';
+        });
         var cls = pct > 100 ? 'sobre' : enRuta ? 'ruta' : 'disp';
         var dot = pct > 100 ? 'dot-r' : enRuta ? 'dot-a' : 'dot-t';
         var lbl = pct > 100 ? 'Sobrecargado' : enRuta ? 'En ruta' : 'Disponible';
-        var detalle = activos.map(function (r) { return '<div class="veh-dd-item"><b>' + r.num + '</b> · ' + r.hora + ' · ' + r.estado + ' · ' + r.peds.length + ' ped.</div>'; }).join('') || '<div class="veh-dd-item" style="color:var(--g400)">Sin repartos hoy</div>';
+        var detalle = activos.map(function (r) {
+          return '<div class="veh-dd-item"><b>' + r.num + '</b> · ' + r.hora + ' · ' + r.estado + ' · ' + r.peds.length + ' ped.</div>';
+        }).join('') || '<div class="veh-dd-item" style="color:var(--g400)">Sin repartos hoy</div>';
         var chip = document.createElement('div');
         chip.className = 'veh-chip ' + cls;
         chip.innerHTML = '<div class="veh-dot ' + dot + '"></div><div><div class="veh-pat">' + v.pat + ' · ' + v.veh + '</div><div class="veh-kg">' + kg.toFixed(1) + '/' + v.cap + 'kg · ' + lbl + (activos.length ? ' · ' + activos.length + ' salida' + (activos.length > 1 ? 's' : '') : '') + '</div></div><div class="veh-dd">' + detalle + '</div>';
         bar.appendChild(chip);
       });
     }
-
     // ── FILTROS LISTADO ──
-    function togFD(id, btn) { document.querySelectorAll('.fdd.on').forEach(function (d) { d.classList.remove('on'); }); var el = document.getElementById(id); el.classList.toggle('on'); document.getElementById(btn).classList.toggle('act', el.classList.contains('on')); }
-    
+    function togFD(id, btn) {
+      document.querySelectorAll('.fdd.on').forEach(function (d) {
+        d.classList.remove('on');
+      });
+      var el = document.getElementById(id);
+      el.classList.toggle('on');
+      document.getElementById(btn).classList.toggle('act', el.classList.contains('on'));
+    }
+
     function toggleStateFilt(state, el, e) {
       if (e) e.stopPropagation();
       listFilts.e[state] = !listFilts.e[state];
-      
       el.classList.toggle('sel', listFilts.e[state]);
       var chk = el.querySelector('input[type="checkbox"]');
       if (chk) chk.checked = listFilts.e[state];
-      
       updateStateFiltBtnLabel();
       renderListado();
     }
-    
+
     function updateStateFiltBtnLabel() {
       var btn = document.getElementById('fb-e');
       var activeStates = [];
-      if (listFilts.e.borrador) activeStates.push('Armado');
-      if (listFilts.e.en_curso) activeStates.push('Reparto');
+      if (listFilts.e.borrador) activeStates.push('En armado');
+      if (listFilts.e.en_curso) activeStates.push('En Curso');
       if (listFilts.e.cerrado) activeStates.push('Cerrado');
-      
       var count = activeStates.length;
       if (count === 3) {
         btn.textContent = '📋 Estado: Todos ▾';
@@ -2227,17 +2495,14 @@
 
     function toggleActionMenu(id, e) {
       if (e) e.stopPropagation();
-      
       document.querySelectorAll('.action-menu-dropdown').forEach(function (m) {
         if (m.id !== 'am-' + id) m.style.display = 'none';
       });
-      
       var el = document.getElementById('am-' + id);
       if (el) {
         el.style.display = el.style.display === 'none' ? 'block' : 'none';
       }
     }
-
     document.addEventListener('click', function () {
       document.querySelectorAll('.action-menu-dropdown').forEach(function (m) {
         m.style.display = 'none';
@@ -2246,13 +2511,13 @@
 
     function setFilt(k, v, el) {
       listFilts[k] = v;
-      document.querySelectorAll('#fd-' + k + ' .fdd-item').forEach(function (i) { i.classList.remove('sel'); });
+      document.querySelectorAll('#fd-' + k + ' .fdd-item').forEach(function (i) {
+        i.classList.remove('sel');
+      });
       el.classList.add('sel');
       document.getElementById('fd-' + k).classList.remove('on');
-      
       var btn = document.getElementById('fb-' + k);
       btn.classList.toggle('act', !!v);
-      
       if (k === 'v') {
         var labels = {
           '': '🚚 Vehículo ▾',
@@ -2262,10 +2527,8 @@
         };
         btn.textContent = labels[v] || '🚚 Vehículo ▾';
       }
-      
       renderListado();
     }
-
     var CLIENT_EMAILS = {
       'Distribuidora El Sol': 'contacto@distribuidoraelsol.com.ar',
       'Heladería Palermo': 'facturas@heladeriapalermo.com',
@@ -2288,15 +2551,25 @@
         }
       }
     }
-
     // ── LISTADO ──
     function renderListado() {
       renderVehBar();
-      var estMap = { borrador: { lbl: 'En armado', cls: 'est-bor' }, en_curso: { lbl: 'En Curso', cls: 'est-cur' }, cerrado: { lbl: 'Cerrado', cls: 'est-cer' } };
-
+      var estMap = {
+        borrador: {
+          lbl: 'En armado',
+          cls: 'est-bor'
+        },
+        en_curso: {
+          lbl: 'En Curso',
+          cls: 'est-cur'
+        },
+        cerrado: {
+          lbl: 'Cerrado',
+          cls: 'est-cer'
+        }
+      };
       var desdeVal = document.getElementById('filt-fecha-desde') ? document.getElementById('filt-fecha-desde').value : '';
       var hastaVal = document.getElementById('filt-fecha-hasta') ? document.getElementById('filt-fecha-hasta').value : '';
-
       var filtered = REPARTOS.filter(function (r) {
         if (listFilts.v && r.vehId !== listFilts.v) return false;
         if (listFilts.e && !listFilts.e[r.estado]) return false;
@@ -2305,14 +2578,27 @@
         return true;
       });
       // orden cronológico: más antiguo primero (fecha + hora)
-      filtered.sort(function (a, b) { var ka = a.fecha + 'T' + a.hora, kb = b.fecha + 'T' + b.hora; return ka < kb ? -1 : ka > kb ? 1 : 0; });
+      filtered.sort(function (a, b) {
+        var ka = a.fecha + 'T' + a.hora,
+          kb = b.fecha + 'T' + b.hora;
+        return ka < kb ? -1 : ka > kb ? 1 : 0;
+      });
       if (filtered.length === 0) {
         document.getElementById('rep-list').innerHTML = '<div style="padding:40px;text-align:center;color:var(--g400);font-size:14px">Sin repartos para el filtro seleccionado. Use el botón "+ Nuevo Reparto" de arriba para comenzar.</div>';
         return;
       }
       var rows = filtered.map(function (r) {
-        var v = VEHS[r.vehId] || { pat: '—', veh: '—', cap: 0 };
-        var kgT = r.peds.reduce(function (s, pe) { var p = PEDS.find(function (x) { return x.id === pe.id; }); return s + (p ? p.kg : 0); }, 0);
+        var v = VEHS[r.vehId] || {
+          pat: '—',
+          veh: '—',
+          cap: 0
+        };
+        var kgT = r.peds.reduce(function (s, pe) {
+          var p = PEDS.find(function (x) {
+            return x.id === pe.id;
+          });
+          return s + (p ? p.kg : 0);
+        }, 0);
         var pct = v.cap ? Math.min(100, Math.round(kgT / v.cap * 100)) : 0;
         var cls = pct > 100 ? 'over' : pct > 80 ? 'warn' : '';
         var em = estMap[r.estado] || estMap.borrador;
@@ -2327,17 +2613,15 @@
         } else if (r.estado === 'en_curso') {
           menuHtml += '<div class="action-menu-item" onclick="abrirRendicion(\'' + r.id + '\',event)">📋 Rendir</div>';
         }
-        
         // Acciones comunes
         menuHtml += '<div class="action-menu-item" onclick="abrirConsolidado(\'' + r.id + '\',event)">📦 Ver consolidado</div>';
         menuHtml += '<div class="action-menu-item" onclick="abrirImprimir(\'' + r.id + '\',event)">🖨 Imprimir</div>';
         menuHtml += '<div class="action-menu-item" onclick="eliminarReparto(\'' + r.id + '\',event)" style="color:var(--red); border-top:1px solid var(--g200);">🗑️ Eliminar</div>';
-
         btns = '<div style="position:relative; display:inline-block;">' +
-               '  <button class="btn btn-sec btn-sm action-menu-btn" onclick="toggleActionMenu(\'' + r.id + '\', event)" style="padding:4px 10px; font-size:16px; font-weight:700; border-radius:var(--r); line-height:1; min-width:32px;">⋮</button>' +
-               '  <div class="action-menu-dropdown" id="am-' + r.id + '" style="display:none; position:absolute; right:0; top:100%; background:#fff; border:1px solid var(--g300); border-radius:var(--r); box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:100; min-width:150px; margin-top:4px;">' +
-               '    ' + menuHtml + '  </div>' +
-               '</div>';
+          '  <button class="btn btn-sec btn-sm action-menu-btn" onclick="toggleActionMenu(\'' + r.id + '\', event)" style="padding:4px 10px; font-size:16px; font-weight:700; border-radius:var(--r); line-height:1; min-width:32px;">⋮</button>' +
+          '  <div class="action-menu-dropdown" id="am-' + r.id + '" style="display:none; position:absolute; right:0; top:100%; background:#fff; border:1px solid var(--g300); border-radius:var(--r); box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:100; min-width:150px; margin-top:4px;">' +
+          '    ' + menuHtml + '  </div>' +
+          '</div>';
         return '<tr onclick="repClick(\'' + r.id + '\')" title="Click para abrir">' +
           '<td><span style="font-weight:700;font-size:14px">' + r.num + '</span></td>' +
           '<td><div style="font-weight:600;font-size:13px">' + v.pat + '</div><div style="font-size:12px;color:var(--g600)">' + v.veh + '</div></td>' +
@@ -2356,39 +2640,89 @@
         '<tbody>' + rows + '</tbody>' +
         '</table></div>';
     }
-    function repClick(id) { var r = REPARTOS.find(function (x) { return x.id === id; }); if (!r) return; if (r.estado === 'borrador') abrirArmado(id); else if (r.estado === 'en_curso') abrirRendicion(id); else toast('Reparto cerrado — solo lectura'); }
 
+    function repClick(id) {
+      var r = REPARTOS.find(function (x) {
+        return x.id === id;
+      });
+      if (!r) return;
+      if (r.estado === 'borrador') abrirArmado(id);
+      else if (r.estado === 'en_curso') abrirRendicion(id);
+      else toast('Reparto cerrado — solo lectura');
+    }
     // ── NUEVO REPARTO ──
-    function abrirNuevo() { var now = new Date(); document.getElementById('inp-hora').value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'); openModal('mo-nuevo'); }
+    function abrirNuevo() {
+      var now = new Date();
+      document.getElementById('inp-hora').value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, '0');
+      var dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById('inp-fecha').value = yyyy + '-' + mm + '-' + dd;
+      document.getElementById('sel-veh').value = '';
+      document.getElementById('inp-nota').value = '';
+      openModal('mo-nuevo');
+    }
+
     function crearReparto() {
       var vId = document.getElementById('sel-veh').value;
-      if (!vId) { toast('Seleccioná un vehículo', 'err'); return; }
+      if (!vId) {
+        toast('Seleccioná un vehículo', 'err');
+        return;
+      }
       var hora = document.getElementById('inp-hora').value;
-      if (!hora) { toast('Ingresá el horario de salida', 'err'); return; }
+      if (!hora) {
+        toast('Ingresá el horario de salida', 'err');
+        return;
+      }
       var fecha = document.getElementById('inp-fecha').value;
-      var r = { id: 'R' + RCTR, num: 'HR-' + String(RCTR).padStart(4, '0'), vehId: vId, hora: hora, fecha: fecha, estado: 'borrador', peds: [], nota: '', rendicion: {}, cobros: {} };
-      REPARTOS.unshift(r); RCTR++;
+      var nota = document.getElementById('inp-nota').value;
+      var r = {
+        id: 'R' + RCTR,
+        num: 'HR-' + String(RCTR).padStart(4, '0'),
+        vehId: vId,
+        hora: hora,
+        fecha: fecha,
+        estado: 'borrador',
+        peds: [],
+        nota: nota,
+        rendicion: {},
+        cobros: {}
+      };
+      REPARTOS.unshift(r);
+      RCTR++;
       persistData();
       closeModal('mo-nuevo');
       abrirArmado(r.id);
     }
-
     // ── ARMADO ──
     function abrirArmado(id, e) {
       if (e) e.stopPropagation();
       actId = id;
-      var r = REPARTOS.find(function (x) { return x.id === id; });
-      var v = VEHS[r.vehId] || { pat: '—', veh: '—' };
+      var r = REPARTOS.find(function (x) {
+        return x.id === id;
+      });
+      var v = VEHS[r.vehId] || {
+        pat: '—',
+        veh: '—'
+      };
       document.getElementById('arm-title').textContent = r.num + ' · ' + v.pat + ' · ' + (r.hora || '09:00');
       document.getElementById('arm-badge').innerHTML = '<span class="rep-est est-bor" style="margin-left:6px">En armado</span>';
       document.getElementById('nota-rep').value = r.nota || '';
-      document.getElementById('fc').value = ''; document.getElementById('fz').value = ''; document.getElementById('fl').value = '';
-      renderPeds(); renderAsi();
+      document.getElementById('fc').value = '';
+      document.getElementById('fz').value = '';
+      document.getElementById('fl').value = '';
+      renderPeds();
+      renderAsi();
       goPage('armado');
     }
+
     function renderPeds() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var asi = r.peds.map(function (p) { return p.id; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var asi = r.peds.map(function (p) {
+        return p.id;
+      });
       var fCli = document.getElementById('fc').value;
       var fZon = document.getElementById('fz').value;
       var fLoc = document.getElementById('fl').value;
@@ -2400,8 +2734,12 @@
       }).map(function (p) {
         var isAsi = asi.indexOf(p.id) >= 0;
         var retBadge = p.reintentos.length ? '<span class="badge-ret">↩ ' + p.reintentos.length + '° reintento</span>' : '';
-        var itemsHtml = p.items.map(function (it) { return '<div class="ped-it"><span><b>' + it.q + '</b> ' + it.n + '</span><span>' + it.kg + 'kg/u</span></div>'; }).join('');
-        var retHist = p.reintentos.length ? p.reintentos.map(function (r) { return '<div class="ped-it" style="color:var(--amber)">↩ ' + r.fecha + ' — ' + r.motivo + '</div>'; }).join('') : '';
+        var itemsHtml = p.items.map(function (it) {
+          return '<div class="ped-it"><span><b>' + it.q + '</b> ' + it.n + '</span><span>' + it.kg + 'kg/u</span></div>';
+        }).join('');
+        var retHist = p.reintentos.length ? p.reintentos.map(function (r) {
+          return '<div class="ped-it" style="color:var(--amber)">↩ ' + r.fecha + ' — ' + r.motivo + '</div>';
+        }).join('') : '';
         return '<div class="ped-card' + (isAsi ? ' assigned' : '') + '" id="pc-' + p.id + '">' +
           '<div class="ped-card-top">' +
           '<div style="flex:1" onclick="togglePed(\'' + p.id + '\')"><div class="ped-num">PED ' + p.num + (isAsi ? ' ✓' : '') + retBadge + '</div><div class="ped-cli">' + p.cli + ' · ' + p.loc + '</div><div class="ped-zona">' + p.zona + ' · ' + p.factura + '</div></div>' +
@@ -2412,32 +2750,63 @@
           '</div>';
       }).join('');
     }
-    function toggleExp(id, e) { e.stopPropagation(); var btn = document.getElementById('exp-' + id); var det = document.getElementById('pi-' + id); btn.classList.toggle('open'); det.classList.toggle('on'); }
-    function togglePed(pedId) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var idx = r.peds.findIndex(function (p) { return p.id === pedId; });
-      if (idx >= 0) r.peds.splice(idx, 1);
-      else r.peds.push({ id: pedId, orden: r.peds.length + 1 });
-      persistData();
-      renderPeds(); renderAsi();
+
+    function toggleExp(id, e) {
+      e.stopPropagation();
+      var btn = document.getElementById('exp-' + id);
+      var det = document.getElementById('pi-' + id);
+      btn.classList.toggle('open');
+      det.classList.toggle('on');
     }
+
+    function togglePed(pedId) {
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var idx = r.peds.findIndex(function (p) {
+        return p.id === pedId;
+      });
+      if (idx >= 0) r.peds.splice(idx, 1);
+      else r.peds.push({
+        id: pedId,
+        orden: r.peds.length + 1
+      });
+      persistData();
+      renderPeds();
+      renderAsi();
+    }
+
     function renderAsi() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var v = VEHS[r.vehId] || { cap: 0 };
-      var kgT = r.peds.reduce(function (s, pe) { var p = PEDS.find(function (x) { return x.id === pe.id; }); return s + (p ? p.kg : 0); }, 0);
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var v = VEHS[r.vehId] || {
+        cap: 0
+      };
+      var kgT = r.peds.reduce(function (s, pe) {
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
+        return s + (p ? p.kg : 0);
+      }, 0);
       var pct = v.cap ? Math.min(110, Math.round(kgT / v.cap * 100)) : 0;
       var cls = pct > 100 ? 'over' : pct > 80 ? 'warn' : '';
       document.getElementById('kg-lbl').textContent = kgT.toFixed(1) + '/' + v.cap + 'kg';
-      var f = document.getElementById('kg-fill'); f.style.width = Math.min(100, pct) + '%'; f.className = 'kg-fill ' + (cls || '');
+      var f = document.getElementById('kg-fill');
+      f.style.width = Math.min(100, pct) + '%';
+      f.className = 'kg-fill ' + (cls || '');
       document.getElementById('arm-r-title').textContent = 'Pedidos asignados (' + r.peds.length + ')';
       document.getElementById('arm-r-meta').textContent = v.cap ? 'Capacidad: ' + v.cap + 'kg' : '';
-      if (!r.peds.length) { 
-        document.getElementById('arm-asi').innerHTML = '<div style="text-align:center;padding:14px;font-size:10px;color:var(--g400)">Sin pedidos asignados</div>'; 
-        document.getElementById('btn-sal').disabled = true; 
-        return; 
+      if (!r.peds.length) {
+        document.getElementById('arm-asi').innerHTML = '<div style="text-align:center;padding:14px;font-size:10px;color:var(--g400)">Sin pedidos asignados</div>';
+        document.getElementById('btn-sal').disabled = true;
+        return;
       }
       document.getElementById('arm-asi').innerHTML = r.peds.map(function (pe, i) {
-        var p = PEDS.find(function (x) { return x.id === pe.id; }); if (!p) return '';
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
+        if (!p) return '';
         return '<div class="arm-asi" style="align-items: center; justify-content: space-between; padding: 10px 14px; font-size: 13px;">' +
           '<div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0;">' +
           '<div class="arm-asi-n" style="margin-top: 0; width: 22px; height: 22px; font-size: 11px;">' + (i + 1) + '</div>' +
@@ -2453,19 +2822,43 @@
       }).join('');
       document.getElementById('btn-sal').disabled = false;
     }
+
     function abrirConfSalida() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var v = VEHS[r.vehId] || { pat: '—', veh: '—' };
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var v = VEHS[r.vehId] || {
+        pat: '—',
+        veh: '—'
+      };
       document.getElementById('sal-info').textContent = 'Confirmás la salida de ' + r.peds.length + ' pedido' + (r.peds.length > 1 ? 's' : '') + ' con ' + v.pat + ' (' + v.veh + ') · Salida ' + r.hora;
-      document.getElementById('sal-rows').innerHTML = r.peds.map(function (pe, i) { var p = PEDS.find(function (x) { return x.id === pe.id; }); if (!p) return ''; return '<div class="sum-row"><span>' + (i + 1) + '. PED ' + p.num + ' · ' + p.cli + '</span><span>' + p.kg + 'kg</span></div>'; }).join('');
-      var nota = document.getElementById('nota-rep').value; r.nota = nota;
-      var nb = document.getElementById('sal-nota'); if (nota) { nb.style.display = 'block'; nb.textContent = '📝 ' + nota; } else { nb.style.display = 'none'; }
+      document.getElementById('sal-rows').innerHTML = r.peds.map(function (pe, i) {
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
+        if (!p) return '';
+        return '<div class="sum-row"><span>' + (i + 1) + '. PED ' + p.num + ' · ' + p.cli + '</span><span>' + p.kg + 'kg</span></div>';
+      }).join('');
+      var nota = document.getElementById('nota-rep').value;
+      r.nota = nota;
+      var nb = document.getElementById('sal-nota');
+      if (nota) {
+        nb.style.display = 'block';
+        nb.textContent = '📝 ' + nota;
+      } else {
+        nb.style.display = 'none';
+      }
       openModal('mo-salida');
     }
+
     function confirmarSalida() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       r.estado = 'en_curso';
-      r.peds.forEach(function (pe) { r.rendicion[pe.id] = null; });
+      r.peds.forEach(function (pe) {
+        r.rendicion[pe.id] = null;
+      });
       persistData();
       closeModal('mo-salida');
       toast('Salida confirmada — pedidos En Reparto', 'ok');
@@ -2479,42 +2872,57 @@
     }
     // Guardar borrador desde la pantalla de armado
     function guardarBorrador() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       if (r) r.nota = document.getElementById('nota-rep').value;
       persistData();
       toast('Borrador guardado', 'ok');
       goPage('listado');
     }
     var rendSortOrder = 'default';
+
     function setRendSort(val) {
       rendSortOrder = val;
       renderRendicion();
     }
-
     // ── RENDICIÓN ──
     function abrirRendicion(id, e) {
       if (e) e.stopPropagation();
       actId = id;
       rendSortOrder = 'default';
-      var r = REPARTOS.find(function (x) { return x.id === id; });
-      var v = VEHS[r.vehId] || { pat: '—', veh: '—' };
+      var r = REPARTOS.find(function (x) {
+        return x.id === id;
+      });
+      var v = VEHS[r.vehId] || {
+        pat: '—',
+        veh: '—'
+      };
       document.getElementById('rend-title').textContent = 'Rendir ' + r.num;
       document.getElementById('rend-info').innerHTML = '🚚 <b>' + v.pat + '</b> · ' + v.veh + ' &nbsp;·&nbsp; Salida ' + r.hora + ' &nbsp;·&nbsp; ' + r.peds.length + ' pedidos' + (r.nota ? ' &nbsp;·&nbsp; 📝 ' + r.nota : '');
       renderRendicion();
       goPage('rend');
     }
+
     function renderRendicion() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var rendidos = Object.values(r.rendicion).filter(function (v) { return v !== null; }).length;
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var rendidos = Object.values(r.rendicion).filter(function (v) {
+        return v !== null;
+      }).length;
       var total = r.peds.length;
       var pct = total ? Math.round(rendidos / total * 100) : 0;
       document.getElementById('prog-txt').textContent = rendidos + ' de ' + total + ' pedidos rendidos';
       document.getElementById('prog-bar').style.width = pct + '%';
-
       var sortedPeds = r.peds.slice();
       sortedPeds.sort(function (a, b) {
-        var pa = PEDS.find(function (x) { return x.id === a.id; });
-        var pb = PEDS.find(function (x) { return x.id === b.id; });
+        var pa = PEDS.find(function (x) {
+          return x.id === a.id;
+        });
+        var pb = PEDS.find(function (x) {
+          return x.id === b.id;
+        });
         if (!pa || !pb) return 0;
         if (rendSortOrder === 'cliente') {
           return pa.cli.localeCompare(pb.cli, 'es');
@@ -2524,17 +2932,20 @@
           return a.orden - b.orden;
         }
       });
-
       var sortSel = document.getElementById('rend-sort');
       if (sortSel) sortSel.value = rendSortOrder;
-
       document.getElementById('rend-list').innerHTML = sortedPeds.map(function (pe) {
-        var p = PEDS.find(function (x) { return x.id === pe.id; }); if (!p) return '';
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
+        if (!p) return '';
         var res = r.rendicion[pe.id];
         var tempRes = r.rendicion_temp && r.rendicion_temp[pe.id] ? r.rendicion_temp[pe.id] : null;
         var activeRes = res || tempRes;
-        var cobro = r.cobros[pe.id] || { medios: {}, subtotal: 0 };
-
+        var cobro = r.cobros[pe.id] || {
+          medios: {},
+          subtotal: 0
+        };
         var CLIENT_CUITS = {
           'Distribuidora El Sol': '20-12345678-9',
           'Heladería Palermo': '27-28901234-5',
@@ -2542,14 +2953,11 @@
           'Mayorista Norte': '30-11223344-8'
         };
         var cuitVal = CLIENT_CUITS[p.cli] || '30-12345678-9';
-
         // parcial cantidades
         var parcHtml = p.items.map(function (it, i) {
           var entregado = cobro.cantidades && cobro.cantidades[i] !== undefined ? cobro.cantidades[i] : it.q;
           var diff = it.q - entregado;
-
           var inputDisabled = res === 'parcial' ? ' disabled style="width:50px; text-align:center; padding:3px 4px; border:1px solid var(--g200); border-radius:4px; background:var(--g100); color:var(--g600); cursor:not-allowed;"' : ' style="width:50px; text-align:center; padding:3px 4px; border:1px solid var(--g200); border-radius:4px;"';
-
           return '<div class="parc-row" style="display:flex; align-items:center; gap:6px; font-size:11.5px; padding:3px 0;">' +
             '<span class="parc-name" style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + it.n + '</span>' +
             '<span class="parc-orig" style="color:var(--g400);">Orig: ' + it.q + '</span>' +
@@ -2557,7 +2965,6 @@
             '<span class="parc-diff" id="pdiff-' + pe.id + '-' + i + '" style="font-size:10px; color:var(--red); font-weight:600; width:65px; text-align:right;">' + (diff > 0 ? '−' + diff + ' no ent.' : '') + '</span>' +
             '</div>';
         }).join('');
-
         // Calcular cantidades totales de bultos y unidades
         var totalBultos = 0;
         var totalUnidades = 0;
@@ -2569,18 +2976,17 @@
             totalUnidades += it.q;
           }
         });
-
         var btnTotalClass = activeRes === 'total' ? ' ok' : '';
         var btnParcialClass = activeRes === 'parcial' ? ' par' : '';
         var btnFallidaClass = activeRes === 'fallida' ? ' fail' : '';
-
         var retBadge = p.reintentos.length ? '<span class="badge-ret" style="margin-left:4px">↩ ' + p.reintentos.length + '° reintento</span>' : '';
-
         // Detalle de Fallida
         var fallidaHtml = '';
-        var detF = r.fallida_detalles && r.fallida_detalles[pe.id] ? r.fallida_detalles[pe.id] : { motivo: 'Punto cerrado', obs: '' };
+        var detF = r.fallida_detalles && r.fallida_detalles[pe.id] ? r.fallida_detalles[pe.id] : {
+          motivo: 'Punto cerrado',
+          obs: ''
+        };
         var ncNumF = 'NC-' + p.factura.split('-')[1] + '-F';
-
         if (res === 'fallida') {
           // Confirmado
           fallidaHtml = '<div class="fallida-wrap" style="display:flex; flex-direction:column; gap:6px;">' +
@@ -2606,10 +3012,8 @@
             '<button class="btn btn-dan btn-sm" onclick="confirmarFallida(\'' + pe.id + '\')" style="width:100%; justify-content:center; margin-top:4px;">Confirmar Rendición Fallida</button>' +
             '</div>';
         }
-
         return '<div class="rend-card" id="rc-' + pe.id + '">' +
           '<div style="display:flex; flex-direction:row; min-height:180px; flex-wrap:wrap; font-family:var(--ff);">' +
-
           // COLUMNA 1: Datos del Pedido
           '<div style="flex:1; min-width:220px; padding:16px; border-right:1px solid var(--g200); background:var(--g50); display:flex; flex-direction:column; gap:8px; box-sizing:border-box;">' +
           '<div style="font-size:11.5px; font-weight:700; color:var(--g500); text-transform:uppercase; letter-spacing:0.05em;">Datos del Pedido</div>' +
@@ -2624,8 +3028,6 @@
           '</div>' +
           '</div>' +
           '</div>' +
-
-
           // COLUMNA 3: Monto, Bultos y Unidades
           '<div style="flex:0.8; min-width:160px; padding:16px; border-right:1px solid var(--g200); background:var(--g50); display:flex; flex-direction:column; gap:10px; box-sizing:border-box;">' +
           '<div style="font-size:11.5px; font-weight:700; color:var(--g500); text-transform:uppercase; letter-spacing:0.05em;">Monto y Cantidades</div>' +
@@ -2646,17 +3048,14 @@
           '</div>' +
           '</div>' +
           '</div>' +
-
           // COLUMNA 4: Rendición
           '<div style="flex:2; min-width:320px; padding:16px; display:flex; flex-direction:row; gap:16px; box-sizing:border-box;">' +
-
           // Botones de Rendición verticales
           '<div class="rend-opts" style="margin-bottom:0;">' +
           '<button type="button" class="rend-btn' + btnTotalClass + '" onclick="setRes(\'' + pe.id + '\',\'total\')">✅ Total</button>' +
           '<button type="button" class="rend-btn' + btnParcialClass + '" onclick="setRes(\'' + pe.id + '\',\'parcial\')">⚠ Parcial</button>' +
           '<button type="button" class="rend-btn' + btnFallidaClass + '" onclick="setRes(\'' + pe.id + '\',\'fallida\')">❌ Fallida</button>' +
           '</div>' +
-
           // Panel de Detalle (Invoicing/Parcial/Fallida)
           '<div class="rend-det-panel" style="flex:1; min-width:0; display:flex; flex-direction:column;">' +
           '<div class="rend-det' + (activeRes === 'total' ? ' on' : '') + '" id="det-t-' + pe.id + '" style="margin-top:0;">' +
@@ -2685,24 +3084,30 @@
           '</div>' +
           '</div>';
       }).join('');
-      
     }
-    function toggleRndExp(pedId) { var det = document.getElementById('rid-' + pedId); det.classList.toggle('on'); var btn = det.previousElementSibling.querySelector('.rend-exp'); if (btn) btn.textContent = det.classList.contains('on') ? 'Ocultar ▲' : 'Ver ítems ▾'; }
+
+    function toggleRndExp(pedId) {
+      var det = document.getElementById('rid-' + pedId);
+      det.classList.toggle('on');
+      var btn = det.previousElementSibling.querySelector('.rend-exp');
+      if (btn) btn.textContent = det.classList.contains('on') ? 'Ocultar ▲' : 'Ver ítems ▾';
+    }
 
     function buildInvoicingHTML(id, invoiceNum, amount, isNC, pedId, isConfirmed) {
       var basePedId = pedId || id.substring(0, 4);
-      var pedObj = PEDS.find(function (x) { return x.id === basePedId; });
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-
+      var pedObj = PEDS.find(function (x) {
+        return x.id === basePedId;
+      });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       var docLabel = isNC ? 'Nota de Crédito' : 'Factura Electrónica (AFIP)';
       var docNum = (isNC && !isConfirmed) ? "(Se generará al confirmar)" : invoiceNum;
-
       var alertBg = isNC ? (amount === pedObj.tot ? 'var(--red-s)' : 'var(--amber-s)') : 'var(--green-s)';
       var alertBorder = isNC ? (amount === pedObj.tot ? 'rgba(217,64,64,.25)' : 'rgba(184,112,16,.25)') : 'rgba(15,158,110,.25)';
       var alertColor = isNC ? (amount === pedObj.tot ? 'var(--red)' : 'var(--amber)') : 'var(--green2)';
       var alertTitle = isNC ? (amount === pedObj.tot ? '❌ Entrega Fallida' : '⚠ Ajuste de Cantidades') : '✅ Entrega Conforme';
       var alertText = isNC ? (amount === pedObj.tot ? 'Se cancela la entrega y se emite NC por el total.' : (amount > 0 ? 'Se ajusta la entrega y se emite NC por la diferencia.' : 'Cantidades coinciden con el pedido. No se requiere NC.')) : 'Se entregaron todos los ítems y bultos.';
-
       var ncBox = '';
       if (isNC && amount > 0) {
         ncBox = '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; font-size:12.5px; color:var(--g800);">' +
@@ -2710,16 +3115,13 @@
           '<strong style="color:var(--red); font-family:monospace;">-' + fmt(amount) + '</strong>' +
           '</div>';
       }
-
       var alertBox = '';
       if (isConfirmed) {
         var obsText = (r.observaciones && r.observaciones[basePedId]) ? r.observaciones[basePedId] : '';
         if (!obsText && r.fallida_detalles && r.fallida_detalles[basePedId]) {
           obsText = r.fallida_detalles[basePedId].obs;
         }
-
         var docInfoLine = '<div style="margin-top:4px; font-weight:700; font-size:13px; color:' + alertColor + ';">📄 ' + docLabel + ': ' + docNum + '</div>';
-
         alertBox = '<div style="background:' + alertBg + '; border:1px solid ' + alertBorder + '; border-radius:var(--r); padding:8px 10px; font-size:13.5px; color:' + alertColor + ';">' +
           '<div style="font-weight:700; display:flex; align-items:center; gap:5px;">' + alertTitle + '</div>' +
           '<div style="font-size:12.5px; color:var(--g700); margin-top:1px;">' + alertText + '</div>' +
@@ -2739,7 +3141,6 @@
           if (amount === pedObj.tot) {
             detailLine = 'Total Factura: <b>' + fmt(pedObj.tot) + '</b> · Faltante: <b>' + fmt(amount) + '</b>.';
           }
-
           alertBox = '<div style="background:var(--amber-s); border:1px solid rgba(184,112,16,.2); border-radius:var(--r); padding:8px 10px; font-size:13.5px; color:var(--amber);">' +
             '<div style="font-weight:700; display:flex; align-items:center; gap:5px;">' + alertTitle + '</div>' +
             '<div style="font-size:12.5px; color:var(--g700); margin-top:1px;">' + detailLine + '</div>' +
@@ -2747,14 +3148,12 @@
             '</div>';
         }
       }
-
       var legendBox = '';
       if (isNC && !isConfirmed) {
         legendBox = '<div style="margin-top:6px; font-size:13px; color:var(--amber); font-weight:600; background:rgba(186,117,23,0.08); border:1px dashed rgba(186,117,23,0.3); padding:8px 10px; border-radius:var(--r); display:flex; align-items:center; gap:6px;">' +
           '<span>ℹ️ La Nota de Crédito se generará automáticamente al confirmar los cambios.</span>' +
           '</div>';
       }
-
       return '<div style="display:flex; flex-direction:column; gap:6px;">' +
         alertBox +
         legendBox +
@@ -2762,19 +3161,23 @@
     }
 
     function updParcCant(pedId, i, val, orig, precio) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      if (!r.cobros[pedId]) r.cobros[pedId] = { cantidades: {} };
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      if (!r.cobros[pedId]) r.cobros[pedId] = {
+        cantidades: {}
+      };
       if (!r.cobros[pedId].cantidades) r.cobros[pedId].cantidades = {};
       r.cobros[pedId].cantidades[i] = parseInt(val) || 0;
       var diff = orig - (parseInt(val) || 0);
       var diffEl = document.getElementById('pdiff-' + pedId + '-' + i);
       if (diffEl) diffEl.textContent = diff > 0 ? '−' + diff + ' no ent.' : '';
-
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       var newSub = calcSubtotal(pedId);
       var ncDiff = p.tot - newSub;
       var ncNum = 'NC-' + p.factura.split('-')[1] + '-P';
-
       // Preserve checkbox states
       var chkPdfVal = true;
       var chkMailVal = false;
@@ -2785,12 +3188,10 @@
       if (oldPdf) chkPdfVal = oldPdf.checked;
       if (oldMail) chkMailVal = oldMail.checked;
       if (oldInp) mailInpVal = oldInp.value;
-
       var container = document.getElementById('parc-invoice-container-' + pedId);
       if (container) {
         container.innerHTML = buildInvoicingHTML(pedId + '_p', ncNum, ncDiff, true, pedId, false) +
           '<button class="btn btn-teal btn-sm" onclick="confirmarParcial(\'' + pedId + '\')" style="width:100%; justify-content:center; margin-top:6px;">Confirmar Entrega Parcial</button>';
-
         // Restore checkbox states
         var newPdf = document.getElementById('chk-pdf-' + pedId + '_p');
         var newMail = document.getElementById('chk-mail-' + pedId + '_p');
@@ -2809,9 +3210,13 @@
     }
 
     function hasQuantitiesChanged(pedId) {
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       if (!p) return false;
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       if (!r || !r.cobros[pedId] || !r.cobros[pedId].cantidades) return false;
       var changed = false;
       p.items.forEach(function (it, i) {
@@ -2824,19 +3229,21 @@
     }
 
     function abrirParcialModal(pedId) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       if (!p) return;
-
-      if (!r.cobros[pedId]) r.cobros[pedId] = { cantidades: {} };
+      if (!r.cobros[pedId]) r.cobros[pedId] = {
+        cantidades: {}
+      };
       if (!r.cobros[pedId].cantidades) r.cobros[pedId].cantidades = {};
-
       document.getElementById('mp-title').textContent = 'Ajuste Parcial — PED ' + p.num + ' · ' + p.cli;
-
       var itemsHtml = p.items.map(function (it, i) {
         var entregado = r.cobros[pedId].cantidades[i] !== undefined ? r.cobros[pedId].cantidades[i] : it.q;
         var diff = it.q - entregado;
-
         return '<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--g100);">' +
           '<div style="flex:1; min-width:0; padding-right:8px;">' +
           '<div style="font-size:12.5px; font-weight:600; color:var(--g800); text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">' + it.n + '</div>' +
@@ -2850,7 +3257,6 @@
           '</div>' +
           '</div>';
       }).join('');
-
       var oldObs = r.observaciones && r.observaciones[pedId] ? r.observaciones[pedId] : '';
       var bodyHtml = '<div style="display:flex; flex-direction:column; gap:12px;">' +
         '<div style="font-size:11px; font-weight:700; color:var(--g400); text-transform:uppercase; letter-spacing:0.04em;">Ítems y cantidades a entregar</div>' +
@@ -2862,45 +3268,43 @@
         '</div>' +
         '<button id="mp-confirm-btn" class="btn btn-teal" onclick="confirmarParcialPopUp(\'' + pedId + '\')" style="width:100%; justify-content:center; margin-top:8px;">Confirmar Entrega Parcial</button>' +
         '</div>';
-
       document.getElementById('mp-body').innerHTML = bodyHtml;
       renderParcialModalInvoicing(pedId);
       openModal('mo-parcial');
     }
 
     function adjParcQtyPopUp(pedId, i, delta) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       var it = p.items[i];
-
       var current = r.cobros[pedId].cantidades[i];
       if (current === undefined) current = it.q;
-
       var newVal = current + delta;
       if (newVal < 0) newVal = 0;
       if (newVal > it.q) newVal = it.q;
-
       r.cobros[pedId].cantidades[i] = newVal;
-
       var valEl = document.getElementById('pq-val-' + pedId + '-' + i);
       if (valEl) valEl.textContent = newVal;
-
       var diff = it.q - newVal;
       var diffEl = document.getElementById('pq-diff-' + pedId + '-' + i);
       if (diffEl) {
         diffEl.textContent = diff > 0 ? '−' + diff + ' no ent.' : '';
       }
-
       renderParcialModalInvoicing(pedId);
       persistData();
     }
 
     function renderParcialModalInvoicing(pedId) {
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       var newSub = calcSubtotal(pedId);
       var ncDiff = p.tot - newSub;
       var ncNum = 'NC-' + p.factura.split('-')[1] + '-P';
-
       var chkPdfVal = true;
       var chkMailVal = false;
       var mailInpVal = "";
@@ -2910,11 +3314,9 @@
       if (oldPdf) chkPdfVal = oldPdf.checked;
       if (oldMail) chkMailVal = oldMail.checked;
       if (oldInp) mailInpVal = oldInp.value;
-
       var container = document.getElementById('mp-invoicing-container');
       if (container) {
         container.innerHTML = buildInvoicingHTML(pedId + '_p_modal', ncNum, ncDiff, true, pedId, false);
-
         var newPdf = document.getElementById('chk-pdf-' + pedId + '_p_modal');
         var newMail = document.getElementById('chk-mail-' + pedId + '_p_modal');
         var newInp = document.getElementById('inp-mail-' + pedId + '_p_modal');
@@ -2928,7 +3330,6 @@
         }
         if (newInp) newInp.value = mailInpVal;
       }
-
       var confirmBtn = document.getElementById('mp-confirm-btn');
       if (confirmBtn) {
         var changed = hasQuantitiesChanged(pedId);
@@ -2946,7 +3347,9 @@
     }
 
     function confirmarParcialPopUp(pedId) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       persistData();
       closeModal('mo-parcial');
       renderRendicion();
@@ -2954,9 +3357,13 @@
     }
 
     function calcSubtotal(pedId) {
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       if (!p) return 0;
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       if (!r) return p.tot;
       var cobro = r.cobros[pedId];
       if (!cobro || !cobro.cantidades) return p.tot;
@@ -2969,9 +3376,10 @@
     }
 
     function setRes(pedId, outcome) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       r.rendicion_temp = r.rendicion_temp || {};
-
       if (outcome === 'total') {
         if (r.rendicion[pedId] !== 'total') {
           r.rendicion[pedId] = null;
@@ -2994,26 +3402,31 @@
     }
 
     function confirmarTotal(pedId) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       r.rendicion[pedId] = 'total';
       if (r.rendicion_temp) r.rendicion_temp[pedId] = null;
-
       if (!r.observaciones) r.observaciones = {};
       var obsEl = document.getElementById('obs-t-' + pedId);
       r.observaciones[pedId] = obsEl ? obsEl.value : '';
-
       persistData();
       renderRendicion();
       toast('Pedido entregado conforme.', 'ok');
     }
 
     function confirmarParcial(pedId) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       r.rendicion[pedId] = 'parcial';
       if (r.rendicion_temp) r.rendicion_temp[pedId] = null;
-
       var ncNum = 'NC-' + p.factura.split('-')[1] + '-P';
       var extraMsg = '';
       var diff = p.tot - calcSubtotal(pedId);
@@ -3029,40 +3442,55 @@
           extraMsg += ' ' + ncNum + ' enviada a ' + email + '.';
         }
       }
-
       persistData();
       renderRendicion();
       toast('Entrega parcial registrada (NC emitida).' + extraMsg, 'ok');
     }
 
     function confirmarFallida(pedId) {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var p = PEDS.find(function (x) { return x.id === pedId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var p = PEDS.find(function (x) {
+        return x.id === pedId;
+      });
       var motEl = document.getElementById('motivo-f-' + pedId);
       var obsEl = document.getElementById('obs-f-' + pedId);
       var motivo = motEl ? motEl.value : 'Otro';
       var obs = obsEl ? obsEl.value : '';
-
       r.fallida_detalles = r.fallida_detalles || {};
-      r.fallida_detalles[pedId] = { motivo: motivo, obs: obs };
-
+      r.fallida_detalles[pedId] = {
+        motivo: motivo,
+        obs: obs
+      };
       r.rendicion[pedId] = 'fallida';
       if (r.rendicion_temp) r.rendicion_temp[pedId] = null;
-
       persistData();
       renderRendicion();
       toast('Pedido marcado como Fallida (Anulado).', 'ok');
     }
 
     function abrirResumen() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      var pendientes = r.peds.filter(function (pe) { return r.rendicion[pe.id] === null || r.rendicion[pe.id] === undefined; }).length;
-      if (pendientes > 0) { toast('Faltan rendir ' + pendientes + ' pedido' + (pendientes > 1 ? 's' : ''), 'err'); return; }
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      var pendientes = r.peds.filter(function (pe) {
+        return r.rendicion[pe.id] === null || r.rendicion[pe.id] === undefined;
+      }).length;
+      if (pendientes > 0) {
+        toast('Faltan rendir ' + pendientes + ' pedido' + (pendientes > 1 ? 's' : ''), 'err');
+        return;
+      }
       var vals = Object.values(r.rendicion);
-      var tot = vals.filter(function (v) { return v === 'total'; }).length;
-      var par = vals.filter(function (v) { return v === 'parcial'; }).length;
-      var fal = vals.filter(function (v) { return v === 'fallida'; }).length;
-
+      var tot = vals.filter(function (v) {
+        return v === 'total';
+      }).length;
+      var par = vals.filter(function (v) {
+        return v === 'parcial';
+      }).length;
+      var fal = vals.filter(function (v) {
+        return v === 'fallida';
+      }).length;
       document.getElementById('mo-res-body').innerHTML =
         '<div class="sbox" style="font-size:13.5px; padding:12px; margin-bottom:12px;">Todos los pedidos fueron rendidos. Revisá el resumen de la Hoja de Ruta antes de cerrar.</div>' +
         '<div class="resumen-grid" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:16px;">' +
@@ -3077,12 +3505,16 @@
         '</div>';
       openModal('mo-resumen');
     }
-    function cerrarReparto() {
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
-      r.estado = 'cerrado';
 
+    function cerrarReparto() {
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
+      r.estado = 'cerrado';
       r.peds.forEach(function (pe) {
-        var p = PEDS.find(function (x) { return x.id === pe.id; });
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
         if (p) {
           var res = r.rendicion[pe.id];
           if (res === 'total') {
@@ -3102,7 +3534,6 @@
           }
         }
       });
-
       persistData();
       closeModal('mo-resumen');
       toast('Hoja de Ruta cerrada', 'ok');
@@ -3111,16 +3542,18 @@
 
     function eliminarReparto(id, e) {
       if (e) e.stopPropagation();
-      var r = REPARTOS.find(function (x) { return x.id === id; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === id;
+      });
       if (!r) return;
-      
       if (r.peds.length > 0) {
         toast('No se puede eliminar: la Hoja de Ruta tiene ' + r.peds.length + ' pedido(s) asignado(s).', 'err');
         return;
       }
-      
       if (confirm('¿Está seguro de que desea eliminar la Hoja de Ruta ' + r.num + '?')) {
-        REPARTOS = REPARTOS.filter(function (x) { return x.id !== id; });
+        REPARTOS = REPARTOS.filter(function (x) {
+          return x.id !== id;
+        });
         persistData();
         renderListado();
         toast('Hoja de Ruta ' + r.num + ' eliminada', 'ok');
@@ -3131,53 +3564,91 @@
       var n = name.toLowerCase();
       var pack = 10;
       var sku = 'GEN';
-      if (n.indexOf('almendrado') !== -1) { pack = 8; sku = 'ALM'; }
-      else if (n.indexOf('palito frutilla') !== -1) { pack = 24; sku = 'PAL'; }
-      else if (n.indexOf('bombón') !== -1 || n.indexOf('bombon') !== -1) { pack = 10; sku = 'BOM'; }
-      else if (n.indexOf('vasito chocolate') !== -1) { pack = 12; sku = 'VAS'; }
-      else if (n.indexOf('torta helada 1/4') !== -1) { pack = 4; sku = 'TH4'; }
-      else if (n.indexOf('torta helada 1/2') !== -1) { pack = 2; sku = 'TH2'; }
-      else if (n.indexOf('pizza') !== -1) { pack = 12; sku = 'SAN'; }
-      else if (n.indexOf('cucurucho') !== -1) { pack = 12; sku = 'CUC'; }
-      else if (n.indexOf('limón') !== -1 || n.indexOf('limon') !== -1) { pack = 24; sku = 'LIM'; }
-      else if (n.indexOf('vasito dulce') !== -1) { pack = 6; sku = 'VSD'; }
-      else if (n.indexOf('crema americana') !== -1) { pack = 6; sku = 'CR1'; }
-      else if (n.indexOf('dulce de leche') !== -1) { pack = 6; sku = 'DDL'; }
-      return { pack: pack, sku: sku };
+      if (n.indexOf('almendrado') !== -1) {
+        pack = 8;
+        sku = 'ALM';
+      } else if (n.indexOf('palito frutilla') !== -1) {
+        pack = 24;
+        sku = 'PAL';
+      } else if (n.indexOf('bombón') !== -1 || n.indexOf('bombon') !== -1) {
+        pack = 10;
+        sku = 'BOM';
+      } else if (n.indexOf('vasito chocolate') !== -1) {
+        pack = 12;
+        sku = 'VAS';
+      } else if (n.indexOf('torta helada 1/4') !== -1) {
+        pack = 4;
+        sku = 'TH4';
+      } else if (n.indexOf('torta helada 1/2') !== -1) {
+        pack = 2;
+        sku = 'TH2';
+      } else if (n.indexOf('pizza') !== -1) {
+        pack = 12;
+        sku = 'SAN';
+      } else if (n.indexOf('cucurucho') !== -1) {
+        pack = 12;
+        sku = 'CUC';
+      } else if (n.indexOf('limón') !== -1 || n.indexOf('limon') !== -1) {
+        pack = 24;
+        sku = 'LIM';
+      } else if (n.indexOf('vasito dulce') !== -1) {
+        pack = 6;
+        sku = 'VSD';
+      } else if (n.indexOf('crema americana') !== -1) {
+        pack = 6;
+        sku = 'CR1';
+      } else if (n.indexOf('dulce de leche') !== -1) {
+        pack = 6;
+        sku = 'DDL';
+      }
+      return {
+        pack: pack,
+        sku: sku
+      };
     }
 
     function abrirConsolidado(id, e) {
       if (e) e.stopPropagation();
-      var rId = id || actId; if (!rId) return;
+      var rId = id || actId;
+      if (!rId) return;
       actId = rId;
-      var r = REPARTOS.find(function (x) { return x.id === rId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === rId;
+      });
       if (!r) return;
-      var v = VEHS[r.vehId] || { pat: '—', veh: '—', cap: 0 };
-
+      var v = VEHS[r.vehId] || {
+        pat: '—',
+        veh: '—',
+        cap: 0
+      };
       var totals = {};
       var totalKg = 0;
       var totalBultos = 0;
       var totalUnidades = 0;
-
       r.peds.forEach(function (pe) {
-        var p = PEDS.find(function (x) { return x.id === pe.id; });
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
         if (!p) return;
         p.items.forEach(function (it) {
           var info = getPackSizeAndSkuByName(it.n);
           var key = it.n;
           if (!totals[key]) {
-            totals[key] = { n: it.n, sku: info.sku, pack: info.pack, totalUnits: 0, kg: 0 };
+            totals[key] = {
+              n: it.n,
+              sku: info.sku,
+              pack: info.pack,
+              totalUnits: 0,
+              kg: 0
+            };
           }
-          
           var qtyInUnits = it.q;
           if ((it.u || '').toLowerCase() === 'bulto' || (it.u || '').toLowerCase() === 'caja') {
             qtyInUnits = it.q * info.pack;
           }
-          
           totals[key].totalUnits += qtyInUnits;
           totals[key].kg += (it.kg || 0) * it.q;
           totalKg += (it.kg || 0) * it.q;
-
           var unit = (it.u || '').toLowerCase();
           if (unit === 'bulto' || unit === 'caja') {
             totalBultos += it.q;
@@ -3186,14 +3657,25 @@
           }
         });
       });
-
       var itemsArray = Object.values(totals);
       var pct = v.cap ? Math.min(100, Math.round(totalKg / v.cap * 100)) : 0;
       var cls = pct > 100 ? 'over' : pct > 80 ? 'warn' : '';
-      var em = { borrador: { lbl: 'En armado', cls: 'est-bor' }, en_curso: { lbl: 'En Curso', cls: 'est-cur' }, cerrado: { lbl: 'Cerrado', cls: 'est-cer' } };
+      var em = {
+        borrador: {
+          lbl: 'En armado',
+          cls: 'est-bor'
+        },
+        en_curso: {
+          lbl: 'En Curso',
+          cls: 'est-cur'
+        },
+        cerrado: {
+          lbl: 'Cerrado',
+          cls: 'est-cer'
+        }
+      };
       var stateObj = em[r.estado] || em.borrador;
-
-      var infoHtml = 
+      var infoHtml =
         '<div style="display:flex; justify-content:space-between; align-items:center;">' +
         '  <span style="font-size:16px; font-weight:800; color:var(--navy);">' + r.num + ' — CONSOLIDADO DE CARGA</span>' +
         '  <span class="rep-est ' + stateObj.cls + '">' + stateObj.lbl + '</span>' +
@@ -3211,9 +3693,7 @@
         '  </div>' +
         '  <span style="font-size:11.5px; font-weight:600; color:var(--g800);">' + totalKg.toFixed(1) + ' / ' + v.cap + ' kg (' + pct + '%)</span>' +
         '</div>';
-
       document.getElementById('consolidado-info').innerHTML = infoHtml;
-
       var tableHtml = '';
       if (itemsArray.length === 0) {
         tableHtml = '<div style="padding:40px; text-align:center; color:var(--g400); font-size:13px;">No hay mercadería asignada a este reparto.</div>';
@@ -3221,10 +3701,8 @@
         var rows = itemsArray.map(function (it) {
           var bultos = Math.floor(it.totalUnits / it.pack);
           var units = it.totalUnits % it.pack;
-
           var bultosText = '<span style="background: var(--blue-s); color: var(--blue); border: 1px solid rgba(37,99,212,0.18); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 11px; display: inline-block; min-width: 45px; text-align: center;">' + bultos + '</span>';
           var unitsText = '<span style="background: var(--amber-s); color: var(--amber); border: 1px solid rgba(184,112,16,0.18); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 11px; display: inline-block; min-width: 45px; text-align: center;">' + units + '</span>';
-
           return '<tr>' +
             '  <td style="padding:10px 12px; border-bottom:1px solid var(--g200); font-weight:600;">' +
             '    ' + it.n + ' <span style="font-size: 9px; font-weight: normal; color: var(--g500);">(' + it.sku + ')</span>' +
@@ -3234,7 +3712,6 @@
             '  <td style="padding:10px 12px; border-bottom:1px solid var(--g200); text-align:right; font-weight:700; color:var(--acc); font-size:12.5px;">' + it.totalUnits + ' u</td>' +
             '</tr>';
         }).join('');
-
         tableHtml = '<table style="width:100%; border-collapse:collapse; text-align:left; font-size:12px;">' +
           '  <thead>' +
           '    <tr style="background:var(--g100); border-bottom:2px solid var(--g300); color:var(--g700); font-weight:700;">' +
@@ -3247,41 +3724,49 @@
           '  <tbody>' + rows + '</tbody>' +
           '</table>';
       }
-
       document.getElementById('consolidado-tabla-wrap').innerHTML = tableHtml;
       openModal('mo-consolidado');
     }
 
     function ejecutarImpresionConsolidado() {
       if (!actId) return;
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       if (!r) return;
-      var v = VEHS[r.vehId] || { pat: '—', veh: '—', cap: 0 };
-
+      var v = VEHS[r.vehId] || {
+        pat: '—',
+        veh: '—',
+        cap: 0
+      };
       var totals = {};
       var totalKg = 0;
       var totalBultos = 0;
       var totalUnidades = 0;
-
       r.peds.forEach(function (pe) {
-        var p = PEDS.find(function (x) { return x.id === pe.id; });
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
         if (!p) return;
         p.items.forEach(function (it) {
           var info = getPackSizeAndSkuByName(it.n);
           var key = it.n;
           if (!totals[key]) {
-            totals[key] = { n: it.n, sku: info.sku, pack: info.pack, totalUnits: 0, kg: 0 };
+            totals[key] = {
+              n: it.n,
+              sku: info.sku,
+              pack: info.pack,
+              totalUnits: 0,
+              kg: 0
+            };
           }
-          
           var qtyInUnits = it.q;
           if ((it.u || '').toLowerCase() === 'bulto' || (it.u || '').toLowerCase() === 'caja') {
             qtyInUnits = it.q * info.pack;
           }
-          
           totals[key].totalUnits += qtyInUnits;
           totals[key].kg += (it.kg || 0) * it.q;
           totalKg += (it.kg || 0) * it.q;
-
           var unit = (it.u || '').toLowerCase();
           if (unit === 'bulto' || unit === 'caja') {
             totalBultos += it.q;
@@ -3290,13 +3775,13 @@
           }
         });
       });
-
       var itemsArray = Object.values(totals);
-
       var printWindow = window.open('', '_blank', 'width=800,height=600');
       var now = new Date();
-      var dateStr = now.toLocaleDateString('es-AR') + ' ' + now.toLocaleTimeString('es-AR', {hour: '2-digit', minute:'2-digit'});
-
+      var dateStr = now.toLocaleDateString('es-AR') + ' ' + now.toLocaleTimeString('es-AR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
       printWindow.document.write('<html><head><title>Consolidado ' + r.num + '<\/title>');
       printWindow.document.write('<style>');
       printWindow.document.write('@media print { body { margin: 15mm; font-family: "Segoe UI", Arial, sans-serif; color: #18182c; font-size: 12px; } @page { size: A4 portrait; margin: 15mm; } }');
@@ -3313,7 +3798,6 @@
       printWindow.document.write('.chk { width: 40px; text-align: center; }');
       printWindow.document.write('.chk-box { width: 16px; height: 16px; border: 1.5px solid #505068; border-radius: 3px; margin: 0 auto; }');
       printWindow.document.write('<\/style><\/head><body>');
-
       printWindow.document.write('<table class="header-table">');
       printWindow.document.write('  <tr>');
       printWindow.document.write('    <td colspan="2" class="header-title" style="padding-left:0;">Consolidado de Carga: ' + r.num + '<\/td>');
@@ -3334,7 +3818,6 @@
       printWindow.document.write('    <\/td>');
       printWindow.document.write('  <\/tr>');
       printWindow.document.write('<\/table>');
-
       printWindow.document.write('<table class="items-table">');
       printWindow.document.write('  <thead>');
       printWindow.document.write('    <tr>');
@@ -3346,11 +3829,9 @@
       printWindow.document.write('    <\/tr>');
       printWindow.document.write('  <\/thead>');
       printWindow.document.write('  <tbody>');
-
       itemsArray.forEach(function (it) {
         var bultos = Math.floor(it.totalUnits / it.pack);
         var units = it.totalUnits % it.pack;
-
         printWindow.document.write('    <tr>');
         printWindow.document.write('      <td class="chk"><div class="chk-box"><\/div><\/td>');
         printWindow.document.write('      <td style="font-weight:600;">' + it.n + ' <span style="font-size:9.5px; font-weight:normal; color:#666;">(' + it.sku + ')<\/span><\/td>');
@@ -3359,50 +3840,71 @@
         printWindow.document.write('      <td style="text-align:right; font-weight:700; font-size:13px; color:#0d0030;">' + it.totalUnits + ' u<\/td>');
         printWindow.document.write('    <\/tr>');
       });
-
       printWindow.document.write('  <\/tbody>');
       printWindow.document.write('<\/table>');
-
       printWindow.document.write('<div style="margin-top:40px; display:flex; justify-content:space-between; font-size:11px; color:#505068;">');
       printWindow.document.write('  <div>Firma Chofer: ________________________<\/div>');
       printWindow.document.write('  <div>Firma Control: ________________________<\/div>');
       printWindow.document.write('<\/div>');
-
       printWindow.document.write('<\/body><\/html>');
       printWindow.document.close();
-
-      printWindow.onload = function() {
+      printWindow.onload = function () {
         printWindow.print();
         printWindow.close();
       };
-
-      setTimeout(function() {
+      setTimeout(function () {
         if (printWindow) {
-          try { printWindow.print(); printWindow.close(); } catch(e) {}
+          try {
+            printWindow.print();
+            printWindow.close();
+          } catch (e) { }
         }
       }, 500);
     }
-
     // ── IMPRIMIR ──
     function abrirImprimir(id, e) {
       if (e) e.stopPropagation();
-      var rId = id || actId; if (!rId) return;
+      var rId = id || actId;
+      if (!rId) return;
       actId = rId;
-      var r = REPARTOS.find(function (x) { return x.id === rId; });
-      var v = VEHS[r.vehId] || { pat: '—', veh: '—' };
-
-      var CLIENT_DETAILS = {
-        'Distribuidora El Sol': { tel: '+54 351 555-0192', loc_completa: 'Av. Colón 500, Alberdi, Córdoba' },
-        'Heladería Palermo': { tel: '+54 351 555-0234', loc_completa: 'Siempreviva 742, Palermo, Córdoba' },
-        'Kiosco Central': { tel: '+54 351 555-0378', loc_completa: 'Bv. San Juan 1100, Centro, Córdoba' },
-        'Mayorista Norte': { tel: '+54 351 555-0456', loc_completa: 'Ruta 9 Km 12, Zona Industrial, Córdoba' },
-        'Distribuidora Sol': { tel: '+54 351 555-0192', loc_completa: 'Av. Colón 500, Alberdi, Córdoba' }
+      var r = REPARTOS.find(function (x) {
+        return x.id === rId;
+      });
+      var v = VEHS[r.vehId] || {
+        pat: '—',
+        veh: '—'
       };
-
+      var CLIENT_DETAILS = {
+        'Distribuidora El Sol': {
+          tel: '+54 351 555-0192',
+          loc_completa: 'Av. Colón 500, Alberdi, Córdoba'
+        },
+        'Heladería Palermo': {
+          tel: '+54 351 555-0234',
+          loc_completa: 'Siempreviva 742, Palermo, Córdoba'
+        },
+        'Kiosco Central': {
+          tel: '+54 351 555-0378',
+          loc_completa: 'Bv. San Juan 1100, Centro, Córdoba'
+        },
+        'Mayorista Norte': {
+          tel: '+54 351 555-0456',
+          loc_completa: 'Ruta 9 Km 12, Zona Industrial, Córdoba'
+        },
+        'Distribuidora Sol': {
+          tel: '+54 351 555-0192',
+          loc_completa: 'Av. Colón 500, Alberdi, Córdoba'
+        }
+      };
       var rows = r.peds.map(function (pe, i) {
-        var p = PEDS.find(function (x) { return x.id === pe.id; });
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
         if (!p) return '';
-        var details = CLIENT_DETAILS[p.cli] || { tel: '+54 351 555-0100', loc_completa: p.loc + ', Córdoba' };
+        var details = CLIENT_DETAILS[p.cli] || {
+          tel: '+54 351 555-0100',
+          loc_completa: p.loc + ', Córdoba'
+        };
         return '<div style="border-bottom:1px dotted var(--g200); padding:6px 0; font-size:11px;">' +
           '  <div style="display:flex; justify-content:space-between; font-weight:700;">' +
           '    <span>' + (i + 1) + '. ' + p.cli + '</span>' +
@@ -3412,7 +3914,6 @@
           '  <div style="color:var(--g500); font-size:10px; margin-top:1px;">📍 ' + details.loc_completa + '</div>' +
           '</div>';
       }).join('');
-
       document.getElementById('pdf-prev').innerHTML =
         '<div class="pdf-t" style="font-size:13px; font-weight:800; border-bottom:2px solid var(--navy); padding-bottom:6px; margin-bottom:10px;">' + r.num + ' — HOJA DE RUTA</div>' +
         '<div class="pdf-row"><span>Vehículo</span><span style="font-weight:700;">' + v.pat + ' · ' + v.veh + '</span></div>' +
@@ -3421,28 +3922,47 @@
         '<div style="font-weight:700; font-size:9.5px; text-transform:uppercase; color:var(--g400); margin-top:12px; margin-bottom:4px;">Hoja de ruta del reparto</div>' +
         rows +
         (r.nota ? '<div style="margin-top:8px; padding:6px; background:var(--amber-s); border-radius:4px; font-size:10px; color:var(--amber);"><b>Nota:</b> ' + r.nota + '</div>' : '');
-
       openModal('mo-imprimir');
     }
 
     function ejecutarImpresionHR() {
       if (!actId) return;
-      var r = REPARTOS.find(function (x) { return x.id === actId; });
+      var r = REPARTOS.find(function (x) {
+        return x.id === actId;
+      });
       if (!r) return;
-      var v = VEHS[r.vehId] || { pat: '—', veh: '—' };
-
-      var CLIENT_DETAILS = {
-        'Distribuidora El Sol': { tel: '+54 351 555-0192', loc_completa: 'Av. Colón 500, Alberdi, Córdoba' },
-        'Heladería Palermo': { tel: '+54 351 555-0234', loc_completa: 'Siempreviva 742, Palermo, Córdoba' },
-        'Kiosco Central': { tel: '+54 351 555-0378', loc_completa: 'Bv. San Juan 1100, Centro, Córdoba' },
-        'Mayorista Norte': { tel: '+54 351 555-0456', loc_completa: 'Ruta 9 Km 12, Zona Industrial, Córdoba' },
-        'Distribuidora Sol': { tel: '+54 351 555-0192', loc_completa: 'Av. Colón 500, Alberdi, Córdoba' }
+      var v = VEHS[r.vehId] || {
+        pat: '—',
+        veh: '—'
       };
-
+      var CLIENT_DETAILS = {
+        'Distribuidora El Sol': {
+          tel: '+54 351 555-0192',
+          loc_completa: 'Av. Colón 500, Alberdi, Córdoba'
+        },
+        'Heladería Palermo': {
+          tel: '+54 351 555-0234',
+          loc_completa: 'Siempreviva 742, Palermo, Córdoba'
+        },
+        'Kiosco Central': {
+          tel: '+54 351 555-0378',
+          loc_completa: 'Bv. San Juan 1100, Centro, Córdoba'
+        },
+        'Mayorista Norte': {
+          tel: '+54 351 555-0456',
+          loc_completa: 'Ruta 9 Km 12, Zona Industrial, Córdoba'
+        },
+        'Distribuidora Sol': {
+          tel: '+54 351 555-0192',
+          loc_completa: 'Av. Colón 500, Alberdi, Córdoba'
+        }
+      };
       var printWindow = window.open('', '_blank', 'width=900,height=600');
       var now = new Date();
-      var dateStr = now.toLocaleDateString('es-AR') + ' ' + now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-
+      var dateStr = now.toLocaleDateString('es-AR') + ' ' + now.toLocaleTimeString('es-AR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
       printWindow.document.write('<html><head><title>Hoja de Ruta ' + r.num + '<\/title>');
       printWindow.document.write('<style>');
       printWindow.document.write('@media print { body { margin: 15mm; font-family: "Segoe UI", Arial, sans-serif; color: #18182c; font-size: 11px; } @page { size: A4 portrait; margin: 15mm; } }');
@@ -3464,7 +3984,6 @@
       printWindow.document.write('.check-box-square { width: 18px; height: 18px; border: 2px solid #505068; border-radius: 3px; margin: 0 auto; }');
       printWindow.document.write('.outcome-cell { width: 150px; font-size: 9px; color: #babacf; line-height: 1.2; }');
       printWindow.document.write('<\/style><\/head><body>');
-
       printWindow.document.write('<table class="header-table">');
       printWindow.document.write('  <tr>');
       printWindow.document.write('    <td colspan="2" class="header-title" style="padding-left:0;">Hoja de Ruta: ' + r.num + '<\/td>');
@@ -3485,7 +4004,6 @@
       printWindow.document.write('    <\/td>');
       printWindow.document.write('  <\/tr>');
       printWindow.document.write('<\/table>');
-
       printWindow.document.write('<table class="pedidos-table">');
       printWindow.document.write('  <thead>');
       printWindow.document.write('    <tr>');
@@ -3499,13 +4017,15 @@
       printWindow.document.write('    <\/tr>');
       printWindow.document.write('  <\/thead>');
       printWindow.document.write('  <tbody>');
-
       r.peds.forEach(function (pe, idx) {
-        var p = PEDS.find(function (x) { return x.id === pe.id; });
+        var p = PEDS.find(function (x) {
+          return x.id === pe.id;
+        });
         if (!p) return;
-
-        var details = CLIENT_DETAILS[p.cli] || { tel: '+54 351 555-0100', loc_completa: p.loc + ', Córdoba' };
-
+        var details = CLIENT_DETAILS[p.cli] || {
+          tel: '+54 351 555-0100',
+          loc_completa: p.loc + ', Córdoba'
+        };
         printWindow.document.write('    <tr>');
         printWindow.document.write('      <td style="text-align:center; font-weight:700; vertical-align:middle;">' + (idx + 1) + '<\/td>');
         printWindow.document.write('      <td>');
@@ -3524,31 +4044,28 @@
         printWindow.document.write('      <\/td>');
         printWindow.document.write('    <\/tr>');
       });
-
       printWindow.document.write('  <\/tbody>');
       printWindow.document.write('<\/table>');
-
       if (r.nota) {
         printWindow.document.write('<div style="margin-top:20px; padding:12px; border:1px solid #d8d8e5; border-radius:6px; background:#f6f6fa;">');
         printWindow.document.write('  <div class="info-label" style="margin-bottom:4px;">Nota del Armador<\/div>');
         printWindow.document.write('  <div style="font-size:12px; font-style:italic;">' + r.nota + '<\/div>');
         printWindow.document.write('<\/div>');
       }
-
       printWindow.document.write('<\/body><\/html>');
       printWindow.document.close();
-
       printWindow.onload = function () {
         printWindow.print();
         printWindow.close();
       };
-
       setTimeout(function () {
         if (printWindow) {
-          try { printWindow.print(); printWindow.close(); } catch (e) { }
+          try {
+            printWindow.print();
+            printWindow.close();
+          } catch (e) { }
         }
       }, 500);
-
       closeModal('mo-imprimir');
       toast('PDF A4 abierto en nueva ventana', 'ok');
     }
@@ -3558,10 +4075,10 @@
       document.getElementById('mr-titulo').textContent = 'Factura ' + factura + ' — PED ' + pedNum;
       openModal('mo-remito');
     }
+
     function changeDateFilter() {
       renderListado();
     }
-
     var calCurrentDate = new Date();
     var calStartDate = null;
     var calEndDate = null;
@@ -3571,35 +4088,29 @@
       var container = document.querySelector('#fecha-filter-dropdown .cal-days-grid');
       var title = document.querySelector('#fecha-filter-dropdown .cal-month-title');
       var rangeText = document.querySelector('#fecha-filter-dropdown .cal-range-text');
-      
       if (!container) return;
       title.textContent = monthsList[calCurrentDate.getMonth()] + ' ' + calCurrentDate.getFullYear();
       container.innerHTML = '';
-
       var year = calCurrentDate.getFullYear();
       var month = calCurrentDate.getMonth();
       var firstDay = new Date(year, month, 1).getDay();
       var daysInMonth = new Date(year, month + 1, 0).getDate();
-
       for (var i = 0; i < firstDay; i++) {
         var cell = document.createElement('div');
         cell.className = 'cal-day-cell empty';
         container.appendChild(cell);
       }
-
       var today = new Date();
       for (var day = 1; day <= daysInMonth; day++) {
         var cell = document.createElement('div');
         cell.className = 'cal-day-cell';
         cell.textContent = day;
-        
         var cellDate = new Date(year, month, day);
         if (cellDate.getFullYear() === today.getFullYear() &&
-            cellDate.getMonth() === today.getMonth() &&
-            cellDate.getDate() === today.getDate()) {
+          cellDate.getMonth() === today.getMonth() &&
+          cellDate.getDate() === today.getDate()) {
           cell.classList.add('today');
         }
-
         if (calStartDate && cellDate.getTime() === calStartDate.getTime()) {
           cell.classList.add('selected');
         } else if (calEndDate && cellDate.getTime() === calEndDate.getTime()) {
@@ -3607,17 +4118,14 @@
         } else if (calStartDate && calEndDate && cellDate > calStartDate && cellDate < calEndDate) {
           cell.classList.add('in-range');
         }
-
-        (function(d) {
-          cell.onclick = function(e) {
+        (function (d) {
+          cell.onclick = function (e) {
             e.stopPropagation();
             onCalDayClick(d);
           };
         })(cellDate);
-
         container.appendChild(cell);
       }
-
       if (calStartDate && calEndDate) {
         rangeText.textContent = formatDateString(calStartDate) + ' al ' + formatDateString(calEndDate);
       } else if (calStartDate) {
@@ -3667,7 +4175,6 @@
       var inputHasta = document.getElementById('filt-fecha-hasta');
       if (inputDesde) inputDesde.value = formatDateISO(calStartDate);
       if (inputHasta) inputHasta.value = formatDateISO(calEndDate);
-      
       updateDateFilterBtnLabel();
       changeDateFilter();
       var f = document.getElementById('fecha-filter-dropdown');
@@ -3678,12 +4185,10 @@
       if (e) e.stopPropagation();
       calStartDate = null;
       calEndDate = null;
-      
       var inputDesde = document.getElementById('filt-fecha-desde');
       var inputHasta = document.getElementById('filt-fecha-hasta');
       if (inputDesde) inputDesde.value = '';
       if (inputHasta) inputHasta.value = '';
-      
       initCalendar();
       updateDateFilterBtnLabel();
       changeDateFilter();
@@ -3696,7 +4201,6 @@
       if (!btn) return;
       var desde = document.getElementById('filt-fecha-desde') ? document.getElementById('filt-fecha-desde').value : '';
       var hasta = document.getElementById('filt-fecha-hasta') ? document.getElementById('filt-fecha-hasta').value : '';
-      
       if (!desde && !hasta) {
         btn.innerHTML = '📅 Fecha ▾';
         btn.style.borderColor = 'var(--g200)';
@@ -3716,20 +4220,24 @@
       if (parts.length !== 3) return dateStr;
       return parts[2] + '/' + parts[1];
     }
-
     // Initialize date filters (not preloaded)
     (function initDateFilters() {
       var inputDesde = document.getElementById('filt-fecha-desde');
       var inputHasta = document.getElementById('filt-fecha-hasta');
       if (inputDesde) inputDesde.value = '';
       if (inputHasta) inputHasta.value = '';
-      
       initCalendar();
       updateDateFilterBtnLabel();
       updateStateFiltBtnLabel();
     })();
 
-    function goPage(id) { document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('on'); }); document.getElementById('pg-' + id).classList.add('on'); if (id === 'listado') renderListado(); }
+    function goPage(id) {
+      document.querySelectorAll('.page').forEach(function (p) {
+        p.classList.remove('on');
+      });
+      document.getElementById('pg-' + id).classList.add('on');
+      if (id === 'listado') renderListado();
+    }
     renderListado();
   </script>
 </body>
